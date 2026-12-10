@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản Lý Đoàn Viên — Đoàn trường PTDTNT THCS&amp;THPT Văn Chấn</title>
+<link rel="icon" href="huy-hieu-doan.jpg">
+<style>
+:root{--blue:#1b5fae;--blue2:#2f7fd0;--green:#1e8a4c;--red:#c62828;--amber:#b26a00;--ink:#1c2733;--muted:#5b6b7a;--line:#dde4ea;--bg:#ffffff;--card:#ffffff;--soft:#f3f7fb}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.5}
+header.top{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:20}
+header.top img{width:40px;height:44px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+header.top h1{font-size:17px;margin:0;color:var(--blue)}
+header.top .sub{font-size:12.5px;color:var(--muted)}
+header.top .sp{flex:1}
+.rolebar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.rolebar button,.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13.5px;color:var(--ink)}
+.rolebar button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn.danger{color:var(--red);border-color:#f0c9c9}
+.btn.small{padding:3px 9px;font-size:12.5px}
+#banner{display:none;background:#fff7e6;border-bottom:1px solid #f0dcb0;color:#7a5200;padding:8px 16px;font-size:13.5px}
+#banner.show{display:block}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+nav.side{width:205px;border-right:1px solid var(--line);padding:12px 8px;flex-shrink:0}
+nav.side button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:8px;cursor:pointer;font-size:14px;color:var(--ink)}
+nav.side button.on{background:var(--soft);color:var(--blue);font-weight:600}
+main{flex:1;padding:16px 20px;max-width:1080px}
+h2{font-size:19px;margin:2px 0 12px;color:var(--blue)}
+h3{font-size:15.5px;margin:18px 0 8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:8px}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card);box-shadow:0 1px 3px rgba(20,40,70,.05)}
+.card .n{font-size:26px;font-weight:700;color:var(--blue)}
+.card .l{font-size:12.5px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--blue)}
+tr.total td{font-weight:700;background:var(--soft)}
+.tag{display:inline-block;padding:1px 8px;border-radius:20px;font-size:12px;border:1px solid var(--line);background:var(--soft)}
+.tag.ok{background:#e6f4ec;color:var(--green);border-color:#bfe3cf}
+.tag.warn{background:#fff3e0;color:var(--amber);border-color:#f2d5a0}
+.tag.bad{background:#fdecec;color:var(--red);border-color:#f3c2c2}
+.tag.sample{background:#f1eafd;color:#5b3ea8;border-color:#d9cdf5}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}
+select,input[type=text],input[type=date],input[type=search],textarea{border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:13.5px;font-family:inherit;background:#fff}
+form.box{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;background:var(--soft)}
+form.box label{display:block;font-size:12.5px;color:var(--muted);margin:6px 0 2px}
+form.box .row{display:flex;gap:10px;flex-wrap:wrap}
+form.box .row>div{flex:1;min-width:160px}
+form.box input,form.box select,form.box textarea{width:100%}
+.doclist .item{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;background:#fff}
+.doclist .item b{color:var(--blue)}
+.meta{font-size:12.5px;color:var(--muted)}
+.reader{display:flex;gap:16px;align-items:flex-start}
+.toc{width:230px;flex-shrink:0;border:1px solid var(--line);border-radius:10px;padding:10px;position:sticky;top:76px;max-height:75vh;overflow:auto}
+.toc button{display:block;width:100%;text-align:left;border:0;background:none;padding:5px 6px;font-size:12.5px;cursor:pointer;border-radius:6px;color:var(--ink)}
+.toc button:hover{background:var(--soft)}
+.docbody{flex:1;border:1px solid var(--line);border-radius:10px;padding:16px 20px;font-family:"Times New Roman",Times,serif;font-size:16.5px;line-height:1.65}
+.docbody p{margin:0 0 12px;white-space:pre-wrap}
+.docbody p.head{font-weight:700;color:var(--blue);font-family:system-ui,sans-serif;font-size:15px}
+.docbody mark{background:#ffe58a;padding:0 1px}
+.docbody mark.cur{background:#ffb74d}
+.srcbox{border:1px solid #cfe0f2;background:#f3f8fd;border-radius:10px;padding:10px 14px;font-size:13px;margin:10px 0;word-break:break-word}
+.srcbox a{color:var(--blue)}
+.comment{border-left:3px solid var(--blue);background:var(--soft);padding:8px 12px;margin:8px 0;font-size:13.5px}
+.comment b{color:var(--blue)}
+.chart{margin:8px 0}
+.legend{font-size:12.5px;color:var(--muted)}
+.note{font-size:12.5px;color:var(--muted)}
+.hidden{display:none}
+@media(max-width:760px){nav.side{width:100%;border-right:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap}nav.side button{width:auto}.layout{flex-direction:column}.reader{flex-direction:column}.toc{width:100%;position:static}}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="huy-hieu-doan.jpg" alt="Huy hiệu Đoàn TNCS Hồ Chí Minh">
+  <div>
+    <h1>QUẢN LÝ ĐOÀN VIÊN</h1>
+    <div class="sub">Đoàn trường PTDTNT THCS&amp;THPT Văn Chấn — tỉnh Lào Cai</div>
+  </div>
+  <div class="sp"></div>
+  <div class="rolebar">
+    <span class="note">Vai trò:</span>
+    <button id="roleAdmin" class="on" onclick="setRole('admin')">Bí thư / BCH</button>
+    <button id="roleMember" onclick="setRole('member')">Đoàn viên</button>
+    <select id="meSelect" class="hidden" onchange="setMe(this.value)" title="Chọn đoàn viên đang xem"></select>
+  </div>
+</header>
+<div id="banner"></div>
+<div class="layout">
+  <nav class="side" id="sidenav"></nav>
+  <main id="main"></main>
+</div>
+<script src="config.js"></script>
+<script>
+"use strict";
+const SEED = {"branches": [{"id": 1, "name": "Chi đoàn Giáo viên", "secretary": "Phạm Tất Thắng", "schedule": "Sinh hoạt định kì: chiều thứ Năm tuần thứ 2 hằng tháng", "note": ""}, {"id": 2, "name": "Chi đoàn 10A", "secretary": "Nguyễn Văn An", "schedule": "Sinh hoạt định kì: tiết 5 thứ Bảy hằng tuần", "note": "Chi đoàn học sinh khối 10 — đoàn viên hiện là dữ liệu mẫu minh họa"}, {"id": 3, "name": "Chi đoàn 10B", "secretary": "Trần Thị Mai", "schedule": "Sinh hoạt định kì: tiết 5 thứ Sáu hằng tuần", "note": "Chi đoàn học sinh khối 10 — đoàn viên hiện là dữ liệu mẫu minh họa"}, {"id": 4, "name": "Chi đoàn 10C", "secretary": "", "schedule": "", "note": ""}], "members": [{"id": 1, "name": "Phạm Tất Thắng", "birthDate": "1993-06-01", "joinDate": "2008-03-26", "position": "Bí thư", "branchId": 1, "status": "active", "phone": "0964221693", "note": "Bí thư Chi đoàn giáo viên nhiệm kỳ 2026–2027 — thông tin thật từ biểu mẫu online 09/12/2026"}, {"id": 2, "name": "Lê Thị Hương", "birthDate": "1995-08-03", "joinDate": "2011-03-26", "position": "Phó Bí thư", "branchId": 1, "status": "active", "phone": "0900 000 002", "note": "Hồ sơ mẫu minh họa"}, {"id": 3, "name": "Hoàng Văn Đức", "birthDate": "1992-01-20", "joinDate": "2008-03-26", "position": "Ủy viên BCH", "branchId": 1, "status": "active", "phone": "0900 000 003", "note": "Hồ sơ mẫu minh họa"}, {"id": 4, "name": "Vũ Thị Lan", "birthDate": "1996-11-15", "joinDate": "2012-03-26", "position": "Đoàn viên", "branchId": 1, "status": "active", "phone": "0900 000 004", "note": "Hồ sơ mẫu minh họa"}, {"id": 5, "name": "Đặng Quốc Bảo", "birthDate": "1994-06-30", "joinDate": "2010-03-26", "position": "Đoàn viên", "branchId": 1, "status": "active", "phone": "0900 000 005", "note": "Hồ sơ mẫu minh họa"}, {"id": 6, "name": "Bùi Thị Ngọc", "birthDate": "1997-02-14", "joinDate": "2013-03-26", "position": "Đoàn viên", "branchId": 1, "status": "exempt", "phone": "0900 000 006", "note": "Hồ sơ mẫu minh họa"}, {"id": 7, "name": "Nguyễn Văn An", "birthDate": "2009-04-18", "joinDate": "2025-03-26", "position": "Bí thư Chi đoàn", "branchId": 2, "status": "active", "phone": "0900 000 007", "note": "Hồ sơ mẫu minh họa"}, {"id": 8, "name": "Phan Thị Thu", "birthDate": "2009-09-09", "joinDate": "2025-03-26", "position": "Phó Bí thư", "branchId": 2, "status": "active", "phone": "0900 000 008", "note": "Hồ sơ mẫu minh họa"}, {"id": 9, "name": "Trịnh Văn Nam", "birthDate": "2009-12-01", "joinDate": "2025-03-26", "position": "Đoàn viên", "branchId": 2, "status": "active", "phone": "0900 000 009", "note": "Hồ sơ mẫu minh họa"}, {"id": 10, "name": "Đỗ Thị Linh", "birthDate": "2009-07-25", "joinDate": "2025-03-26", "position": "Đoàn viên", "branchId": 2, "status": "active", "phone": "0900 000 010", "note": "Hồ sơ mẫu minh họa"}, {"id": 11, "name": "Lý Văn Tùng", "birthDate": "2009-03-17", "joinDate": "2025-03-26", "position": "Đoàn viên", "branchId": 2, "status": "active", "phone": "0900 000 011", "note": "Hồ sơ mẫu minh họa"}, {"id": 12, "name": "Hà Thị Phương", "birthDate": "2009-10-05", "joinDate": "2025-03-26", "position": "Đoàn viên", "branchId": 2, "status": "active", "phone": "0900 000 012", "note": "Hồ sơ mẫu minh họa"}, {"id": 13, "name": "Trần Thị Mai", "birthDate": "2008-01-28", "joinDate": "2024-03-26", "position": "Bí thư Chi đoàn", "branchId": 3, "status": "active", "phone": "0900 000 013", "note": "Hồ sơ mẫu minh họa"}, {"id": 14, "name": "Ngô Văn Khánh", "birthDate": "2008-05-19", "joinDate": "2024-03-26", "position": "Phó Bí thư", "branchId": 3, "status": "active", "phone": "0900 000 014", "note": "Hồ sơ mẫu minh họa"}, {"id": 15, "name": "Chu Thị Hằng", "birthDate": "2008-08-22", "joinDate": "2024-03-26", "position": "Đoàn viên", "branchId": 3, "status": "active", "phone": "0900 000 015", "note": "Hồ sơ mẫu minh họa"}, {"id": 16, "name": "Dương Văn Sơn", "birthDate": "2008-11-11", "joinDate": "2024-03-26", "position": "Đoàn viên", "branchId": 3, "status": "active", "phone": "0900 000 016", "note": "Hồ sơ mẫu minh họa"}, {"id": 17, "name": "Tạ Thị Vân", "birthDate": "2008-06-06", "joinDate": "2024-03-26", "position": "Đoàn viên", "branchId": 3, "status": "active", "phone": "0900 000 017", "note": "Hồ sơ mẫu minh họa"}, {"id": 18, "name": "Phùng Văn Hải", "birthDate": "2008-09-30", "joinDate": "2024-03-26", "position": "Đoàn viên", "branchId": 3, "status": "transferred", "phone": "0900 000 018", "note": "Hồ sơ mẫu minh họa"}], "documents": [{"id": 1, "kind": "dieu_le", "code": "Đại hội XIII thông qua 25/6/2026", "title": "Điều lệ Đoàn TNCS Hồ Chí Minh — tra cứu theo chương, điều", "issuer": "Đại hội đại biểu toàn quốc Đoàn TNCS Hồ Chí Minh", "issuedDate": "2026-06-25", "content": "TRẠNG THÁI VĂN BẢN (cập nhật 09/12/2026): Đại hội đại biểu toàn quốc Đoàn TNCS Hồ Chí Minh lần thứ XIII (24–25/6/2026) đã thông qua toàn văn Điều lệ Đoàn sửa đổi, bổ sung. Toàn văn chính thức khóa XIII đang chờ Trung ương Đoàn phát hành để đối chiếu từng điều; phần tra cứu dưới đây giữ cấu trúc Điều lệ khóa XII (thông qua 15/12/2022, 13 chương, 42 điều) làm nền và ghi rõ 15 nội dung sửa đổi khóa XIII. Khi có toàn văn XIII, cập nhật mục này và bỏ ghi chú chờ.\n\n15 NỘI DUNG SỬA ĐỔI KHÓA XIII (theo thông tin Ban tổ chức Đại hội): quan hệ Đoàn với Mặt trận Tổ quốc Việt Nam; nguyên tắc quyết định theo số thành viên được triệu tập; đoàn viên được miễn sinh hoạt Đoàn; cấp thẻ đoàn viên điện tử; điều chỉnh hệ thống tổ chức; cơ quan tham mưu, giúp việc; quy định về chi đoàn, chi đoàn cơ sở; chức danh Bí thư Thường trực Trung ương Đoàn; nhiệm kỳ đại hội đoàn cơ sở trên địa bàn dân cư; đoàn khối; trường hợp đặc biệt thi hành kỷ luật và các nội dung liên quan.\n\nMỤC LỤC ĐIỀU LỆ KHÓA XII: Chương I Đoàn viên (Điều 1–4) • Chương II Nguyên tắc, cơ cấu tổ chức và hoạt động (Điều 5–10) • Chương III Cơ quan lãnh đạo ở cấp Trung ương • Chương IV Cơ quan lãnh đạo ở cấp tỉnh, cấp huyện • Chương V Tổ chức cơ sở Đoàn • Chương VI Đoàn khối, đoàn ngành, đoàn ở ngoài nước • Chương VII Tổ chức Đoàn trong Quân đội nhân dân và Công an nhân dân • Chương VIII Công tác kiểm tra, giám sát và Ủy ban Kiểm tra các cấp • Chương IX Khen thưởng và kỷ luật • Chương X Đoàn với các tổ chức Hội của thanh niên • Chương XI Đoàn phụ trách Đội TNTP Hồ Chí Minh • Chương XII Tài chính (Điều 40: ngân sách Nhà nước cấp, đoàn phí và các khoản thu hợp pháp khác) • Chương XIII Chấp hành Điều lệ Đoàn (Điều 42: tổ chức Đoàn, cán bộ, đoàn viên phải chấp hành nghiêm chỉnh Điều lệ).\n\nĐIỀU 1 — ĐOÀN VIÊN: thanh niên Việt Nam tuổi từ 16 đến 30, tích cực học tập, lao động, bảo vệ Tổ quốc, được tìm hiểu về Đoàn, tán thành Điều lệ, tự nguyện hoạt động trong tổ chức cơ sở của Đoàn, lý lịch rõ ràng thì được xét kết nạp. Kết nạp: tự nguyện viết đơn, báo cáo lý lịch, được giới thiệu/bảo đảm theo quy định; hội nghị chi đoàn xét đồng ý với trên 1/2 đoàn viên có mặt tán thành và Đoàn cấp trên trực tiếp ra quyết định kết nạp; xét kết nạp nhiều người phải xét từng người.\n\nĐIỀU 2 — NHIỆM VỤ ĐOÀN VIÊN (3 nhiệm vụ): phấn đấu vì lý tưởng của Đảng và Bác Hồ, tích cực học tập, lao động rèn luyện; gương mẫu chấp hành và vận động thanh thiếu nhi thực hiện đường lối của Đảng, chính sách pháp luật của Nhà nước, chấp hành Điều lệ và nghị quyết của Đoàn, sinh hoạt Đoàn và đóng đoàn phí đúng quy định; liên hệ mật thiết với thanh niên, xây dựng Hội LHTN, Hội Sinh viên, Đội TNTP, giúp thanh niên và đội viên trở thành đoàn viên.\n\nĐIỀU 3 — QUYỀN ĐOÀN VIÊN (3 quyền): yêu cầu tổ chức Đoàn đại diện, bảo vệ quyền và lợi ích hợp pháp, chính đáng; ứng cử, đề cử và bầu cử cơ quan lãnh đạo các cấp của Đoàn; được thông tin, thảo luận, chất vấn, phê bình, biểu quyết, đề nghị và bảo lưu ý kiến về công việc của tổ chức Đoàn, tham gia hoạt động Đoàn tại nơi cư trú.\n\nĐIỀU 4: đoàn viên quá 30 tuổi làm lễ trưởng thành Đoàn, nếu có nguyện vọng tiếp tục sinh hoạt do chi đoàn xem xét quyết định nhưng không quá 35 tuổi; không sinh hoạt hoặc không đóng đoàn phí 3 tháng trong một năm không có lý do chính đáng thì hội nghị chi đoàn xem xét xóa tên và báo cáo cấp trên; đoàn viên được trao Thẻ đoàn viên, có hồ sơ cá nhân theo mẫu thống nhất do Đoàn cơ sở, chi đoàn cơ sở quản lý.\n\nĐIỀU 5–6: Đoàn tổ chức và hoạt động theo nguyên tắc tập trung dân chủ; cơ quan lãnh đạo cao nhất là Đại hội đại biểu toàn quốc; nghị quyết phải chấp hành nghiêm chỉnh, cấp dưới phục tùng cấp trên, thiểu số phục tùng đa số. Hệ thống tổ chức khóa XII gồm 4 cấp: Trung ương; tỉnh và tương đương; huyện và tương đương; cơ sở (Đoàn cơ sở và chi đoàn cơ sở) — khóa XIII điều chỉnh hệ thống này, đối chiếu khi có toàn văn.\n\nNGUỒN CHÍNH THỨC: Nghị quyết Đại hội XIII trên Cổng Trung ương Đoàn: https://doanthanhnien.vn/chi-tiet/thong-qua-nghi-quyet-ai-hoi-ai-bieu-toan-quoc-oan-tncs-ho-chi-minh-lan-thu-xiii-55624 • Toàn văn Điều lệ khóa XII để tra cứu từng điều: https://luatvietnam.vn/co-cau-to-chuc/dieu-le-doan-thanh-nien-cong-san-ho-chi-minh-nam-2022-365531-d6.html"}, {"id": 6, "kind": "cong_van", "code": "20-HD/TWĐTN-BTC", "title": "Hướng dẫn thực hiện Điều lệ Đoàn TNCS Hồ Chí Minh", "issuer": "Ban Thường vụ Trung ương Đoàn TNCS Hồ Chí Minh", "issuedDate": "2023-07-12", "content": "Căn cứ Điều lệ Đoàn khóa XII thông qua 15/12/2022. Lưu ý: đây là hướng dẫn cho Điều lệ khóa XII; khi Trung ương Đoàn ban hành hướng dẫn thực hiện Điều lệ khóa XIII, thay văn bản này.\n\nKẾT NẠP ĐOÀN VIÊN (Điều 1): tuổi từ 16 (từ đủ 15 tuổi + 1 ngày) đến không quá 30 tại thời điểm xét kết nạp; lý lịch rõ ràng theo mẫu sơ yếu lý lịch của Trung ương Đoàn; tối thiểu trình độ tiểu học (vùng miền núi, biên giới, hải đảo, dân tộc thiểu số, đặc biệt khó khăn vận dụng linh hoạt). Trường hợp đặc biệt: thanh niên có bố mẹ, anh chị em ruột đang bị giam giữ phải xin ý kiến cấp ủy Đảng cùng cấp trước khi xét kết nạp; thanh niên ở đơn vị chưa có tổ chức Đoàn do chi đoàn nơi cư trú xét, Đoàn xã/phường/thị trấn chuẩn y.\n\nQUY TRÌNH PHÁT TRIỂN ĐOÀN VIÊN — 4 bước: (1) tuyên truyền giới thiệu về Đoàn; (2) xây dựng kế hoạch kết nạp; (3) bồi dưỡng giáo dục, rèn luyện thanh thiếu niên vào Đoàn (học Điều lệ trước khi kết nạp); (4) thủ tục và tổ chức kết nạp (viết đơn, báo cáo lý lịch với chi đoàn).\n\nQUYỀN ỨNG CỬ, ĐỀ CỬ, BẦU CỬ (Điều 3): đoàn viên có quyền ứng cử vào ban chấp hành các cấp dù có phải đại biểu đại hội hay không; tham gia hoạt động Đoàn tại nơi cư trú.\n\nCHUYỂN SINH HOẠT ĐOÀN: đoàn viên thay đổi nơi cư trú, công tác, học tập phải chuyển sinh hoạt; chi đoàn nhận xét vào Sổ đoàn viên, thu đoàn phí đến thời điểm chuyển, giới thiệu đến đoàn cơ sở; chuyển trong cùng đoàn cơ sở do đoàn cơ sở giới thiệu về chi đoàn mới, chuyển sang đoàn cơ sở khác do đoàn cơ sở giới thiệu đến ban chấp hành nơi mới; chuyển tạm thời dùng thẻ đoàn viên hoặc giấy chuyển sinh hoạt tạm thời theo mẫu Ban Bí thư.\n\nSỔ, THẺ ĐOÀN VIÊN: thất lạc Sổ nhưng còn Thẻ và sinh hoạt liên tục được chi đoàn chứng nhận thì cấp lại Sổ (đóng dấu “Sổ cấp lại”); mất cả Sổ và Thẻ nhưng còn quyết định chuẩn y kết nạp thì làm đơn đề nghị cấp lại; không đủ điều kiện khôi phục hồ sơ thì bồi dưỡng, xét kết nạp như Điều 1.\n\nỨNG DỤNG Ở CHI ĐOÀN: dùng quy trình 4 bước làm nhiệm vụ theo hạn khi kết nạp đoàn viên mới (chỉ tiêu Chi đoàn giáo viên 2026–2027: kết nạp 25 đoàn viên học sinh mới); dùng quy tắc chuyển sinh hoạt cho học sinh tốt nghiệp, giáo viên chuyển công tác.\n\nNGUỒN: https://thuvienphapluat.vn/van-ban/Bo-may-hanh-chinh/Huong-dan-20-HD-TWDTN-BTC-2023-thuc-hien-Dieu-le-Doan-thanh-nien-cong-san-Ho-Chi-Minh-652064.aspx • Bản PDF: https://cdn.thuvienphapluat.vn/uploads/DanLuat-BanAn/2024/TVBA/huong-dan-thuc-hien-dieu-le-doan-khoa-xii.pdf"}, {"id": 7, "kind": "cong_van", "code": "Hội nghị Tỉnh Đoàn Lào Cai 12/8/2026", "title": "Triển khai nhiệm vụ Đoàn – Đội trường học tỉnh Lào Cai năm học 2026–2027", "issuer": "Tỉnh Đoàn Lào Cai", "issuedDate": "2026-08-12", "content": "Ngày 12/8/2026, Tỉnh Đoàn Lào Cai tổ chức hội nghị tổng kết Đoàn – Đội trường học năm học 2025–2026 và triển khai nhiệm vụ năm học 2026–2027. Định hướng: công tác Đoàn, Đội trường học Lào Cai thành môi trường giúp thanh thiếu nhi rèn luyện, sáng tạo, đóng góp cộng đồng, với hoạt động giáo dục kỹ năng, STEM, chuyển đổi số, trải nghiệm và tình nguyện.\n\nKẾT QUẢ 2025–2026 LÀM NỀN: Đội đạt 9/10 chỉ tiêu hoàn thành 100%, trên 600 hành trình đến địa chỉ đỏ, mô hình “Trải nghiệm, sáng tạo”, “Đọc và làm theo báo Đội”, “Kế hoạch nhỏ”, “Vườn rau của em”; Đoàn tổ chức hơn 120 hoạt động học tập làm theo lời Bác thu hút 87.000 lượt đoàn viên, thanh niên, giúp đỡ trên 60 gia đình chính sách, 176 buổi lao động tu sửa nghĩa trang liệt sĩ, các chiến dịch Mùa hè xanh, Hoa phượng đỏ, Tiếp sức mùa thi, Tình nguyện mùa đông, Xuân tình nguyện, Thứ bảy tình nguyện, Chủ nhật xanh, Hiến máu tình nguyện.\n\nPHÁT ĐỘNG: phong trào “Tuổi trẻ Lào Cai giữ gìn di sản – lan tỏa bản sắc” — phát huy xung kích, sáng tạo của tuổi trẻ trong bảo tồn, phát huy di sản văn hóa. Tuyên dương “Nhà giáo trẻ tiêu biểu”, “Sinh viên 5 tốt”, “Học sinh 3 rèn luyện”, “Học sinh 3 tốt”.\n\nVƯỚNG MẮC CƠ SỞ ĐÃ NÊU: giới thiệu sinh hoạt hè cho học sinh về địa phương, tiêu chí bình xét thi đua, khen thưởng, cơ chế cho cán bộ kiêm nhiệm, kinh phí hỗ trợ đoàn cơ sở, phối hợp nhà trường – chi đoàn cơ sở. Tỉnh Đoàn yêu cầu cơ chế phối hợp rõ, lưu ý vận hành tổ chức tại cơ sở.\n\nỨNG DỤNG Ở TRƯỜNG PTDTNT THCS&THPT VĂN CHẤN: gắn phong trào giữ gìn di sản với Xòe Thái, văn hóa dân tộc Lào Cai; sinh hoạt hè học sinh nội trú cần giấy giới thiệu có dấu nhà trường về Đoàn xã nơi cư trú — đưa vào nhiệm vụ theo hạn cuối năm học.\n\nNGUỒN: Cổng Trung ương Đoàn http://doanthanhnien.vn/chi-tiet/tuoi-tre-lao-cai-giu-gin-di-san-lan-toa-ban-sac-55803"}, {"id": 8, "kind": "nghi_quyet", "code": "Đại hội XIII — 25/6/2026", "title": "Nghị quyết Đại hội đại biểu toàn quốc Đoàn TNCS Hồ Chí Minh lần thứ XIII, nhiệm kỳ 2026–2031", "issuer": "Đại hội đại biểu toàn quốc Đoàn TNCS Hồ Chí Minh lần thứ XIII", "issuedDate": "2026-06-25", "content": "Đại hội tiến hành 24–25/6/2026, biểu quyết 100% thông qua Nghị quyết. Khẩu hiệu hành động: “Bản lĩnh tự cường – Tiên phong sáng tạo – Khát vọng cống hiến – Làm chủ tương lai”.\n\nMỤC TIÊU TỔNG QUÁT: xây dựng thế hệ thanh niên thời kỳ mới có lý tưởng cách mạng, lòng yêu nước, bản lĩnh, hoài bão, đạo đức tốt, tri thức sâu rộng, thể chất khỏe mạnh, tâm hồn giàu bản sắc văn hóa Việt Nam; xây dựng tổ chức Đoàn vững mạnh toàn diện, đội dự bị tin cậy của Đảng.\n\n13 CHỈ TIÊU TRỌNG TÂM: (1) 100% cán bộ Đoàn, đoàn viên học tập quán triệt đạt yêu cầu, 80% thanh niên được tuyên truyền nghị quyết Đảng, Đoàn và pháp luật; (2) 100 triệu lượt đoàn viên, thanh niên tham gia tình nguyện 2026–2031; (3) 100.000 công trình thanh niên ứng dụng khoa học công nghệ, đổi mới sáng tạo, chuyển đổi số; (4) hằng năm 100% đoàn xã/phường/đặc khu xóa ít nhất 01 điểm đen ô nhiễm môi trường; (5) hằng năm 100% Đoàn cấp tỉnh có tối thiểu 01 công trình hạ tầng dân sinh ở biên giới, biển đảo; (6) hằng năm 100% Đoàn cấp xã có mô hình thanh niên giữ gìn an ninh trật tự; (7) ít nhất 80% thanh thiếu nhi tham gia hoạt động nâng cao năng lực số; (8) ít nhất 750 dự án khởi nghiệp đổi mới sáng tạo được hỗ trợ đầu ra; (9) 10 triệu thanh thiếu nhi tham gia chương trình ngoại ngữ, hội nhập quốc tế; (10) 4 triệu thiếu nhi khó khăn được hỗ trợ; (11) hằng năm 100% thông tin đoàn viên, cán bộ Đoàn được số hóa trên Phần mềm Quản lý đoàn viên; (12) tỉ lệ đoàn kết tập hợp thanh niên 80%; (13) 50% đoàn viên xếp loại hoàn thành xuất sắc nhiệm vụ, 1 triệu đoàn viên ưu tú được giới thiệu cho Đảng xem xét kết nạp.\n\nPHONG TRÀO “TUỔI TRẺ VIỆT NAM TIÊN PHONG TRONG KỶ NGUYÊN MỚI” — 5 tiên phong: khoa học công nghệ, đổi mới sáng tạo, chuyển đổi số; khởi nghiệp lập nghiệp; hội nhập quốc tế; tình nguyện vì cộng đồng; bảo vệ Tổ quốc và an ninh trật tự.\n\n5 NHIỆM VỤ ĐỘT PHÁ: đổi mới phương thức hoạt động phù hợp mô hình tổ chức mới; nâng cao năng lực số, AI, khoa học công nghệ; khởi nghiệp đổi mới sáng tạo gắn kinh tế tư nhân; xây dựng đội ngũ cán bộ Đoàn bản lĩnh, gần thanh niên; tăng năng lực quản lý, điều phối tình nguyện.\n\n7 CHƯƠNG TRÌNH, ĐỀ ÁN TIẾP TỤC THỰC HIỆN: giáo dục lý tưởng trên không gian mạng 2022–2030; phát hiện, bồi dưỡng tài năng trẻ; hỗ trợ thanh niên khởi nghiệp; nâng cao năng lực ngoại ngữ, hội nhập; tăng năng lực quản lý tình nguyện; bồi dưỡng cán bộ Đoàn 2023–2027; tuổi trẻ đồng hành với thanh thiếu nhi vùng biên giới 2025–2030.\n\nỨNG DỤNG Ở CHI ĐOÀN: chỉ tiêu 11 gắn trực tiếp với phần mềm này — số hóa 100% thông tin đoàn viên; chỉ tiêu 1 dùng mục Triển khai + xác nhận đã đọc để kiểm chứng quán triệt; chỉ tiêu 13 dùng mục Đánh giá xếp loại.\n\nNGUỒN: Cổng Trung ương Đoàn https://doanthanhnien.vn/chi-tiet/thong-qua-nghi-quyet-ai-hoi-ai-bieu-toan-quoc-oan-tncs-ho-chi-minh-lan-thu-xiii-55624"}, {"id": 9, "kind": "cong_van", "code": "Hội nghị cán bộ Đoàn trường học 24/8/2026", "title": "Nhiệm vụ công tác Đoàn và phong trào thanh niên trường học năm học 2026–2027", "issuer": "Trung ương Đoàn TNCS Hồ Chí Minh", "issuedDate": "2026-08-24", "content": "Hội nghị tổng kết công tác Đoàn và phong trào thanh niên trường học năm học 2025–2026, triển khai nhiệm vụ năm học 2026–2027 tổ chức ngày 24/8/2026 tại Khánh Hòa. Năm học 2026–2027 là năm đầu triển khai Nghị quyết Đại hội Đoàn XIII trong khối trường học; định hướng chuyển từ “tổ chức hoạt động cho thanh niên” sang “tạo môi trường để thanh niên tự tổ chức, tự rèn luyện, tự cống hiến và trưởng thành”.\n\n5 NHIỆM VỤ TRỌNG TÂM: (1) Quán triệt, triển khai Nghị quyết Đại hội Đảng XIV và Nghị quyết Đại hội Đoàn XIII bằng hình thức gần gũi, dễ tiếp cận với học sinh, sinh viên; (2) Đổi mới giáo dục lý tưởng cách mạng, đạo đức, lối sống, văn hóa ứng xử trên không gian mạng, tăng đối thoại, tranh biện, trải nghiệm và phục vụ cộng đồng; (3) Triển khai phong trào “Tuổi trẻ Việt Nam tiên phong trong kỷ nguyên mới” — mỗi đoàn trường ít nhất một dự án tình nguyện vì cộng đồng có sản phẩm cụ thể; (4) Đồng hành học tập suốt đời, nghiên cứu khoa học, đổi mới sáng tạo, khởi nghiệp, chăm sóc sức khỏe tâm thần học đường, kết nối doanh nghiệp và quốc tế; (5) Nâng cao chất lượng tổ chức Đoàn và cán bộ Đoàn, đẩy mạnh chuyển đổi số, phát triển Đảng trong học sinh, sinh viên, giáo viên, giảng viên trẻ.\n\nCHỈ TIÊU KHỐI TRƯỜNG HỌC: 100% cán bộ, đoàn viên và 90% thanh niên được quán triệt nghị quyết Đảng, Đoàn; 100% Đoàn trường có công trình chào mừng ngày lễ lớn và ít nhất 1 câu lạc bộ văn hóa, nghệ thuật; 10 triệu lượt thanh niên tình nguyện; hỗ trợ 30.000 ý tưởng sáng kiến, 100 công trình nghiên cứu công bố quốc tế, 100 dự án khởi nghiệp, 5.000 công trình chuyển đổi số; vận động 100 tỉ đồng học bổng; tư vấn hướng nghiệp 1,5 triệu lượt; giới thiệu 100.000 đoàn viên ưu tú cho Đảng xem xét, kết nạp. Chú trọng phát triển số lượng đi đôi kiểm soát chất lượng giới thiệu đoàn viên ưu tú khối trường học.\n\nLƯU Ý TỔ CHỨC: sau sắp xếp mạng lưới giáo dục, các tỉnh/thành đoàn phối hợp ngành giáo dục rà soát mô hình tổ chức, bảo đảm hoạt động Đoàn trường học không gián đoạn; chuẩn bị phương án bàn giao khi mô hình được phê duyệt; tập huấn cán bộ Đoàn trường học.\n\nNGUỒN: Báo Thiếu niên Tiền phong và Nhi đồng (cơ quan chủ quản Trung ương Đoàn) https://thieunien.vn/5-nhiem-vu-trong-tam-cua-cong-tac-doan-truong-hoc-nam-hoc-2026-2027-tbd68314.html"}, {"id": 10, "kind": "nghi_quyet", "code": "Đại hội Chi đoàn 18/10/2026", "title": "Nghị quyết Đại hội Chi đoàn giáo viên Trường PTDTNT THCS&THPT Văn Chấn, nhiệm kỳ 2026–2027", "issuer": "Chi đoàn giáo viên Trường PTDTNT THCS&THPT Văn Chấn", "issuedDate": "2026-10-18", "content": "NGHỊ QUYẾT Đại hội Đoàn TNCS Hồ Chí Minh Chi đoàn giáo viên Trường PTDTNT THCS&THPT Văn Chấn, nhiệm kỳ 2026–2027. Hôm nay, ngày 18 tháng 10 năm 2026, tại Nhà sinh hoạt giáo dục văn hóa dân tộc Trường PTDTNT THCS&THPT Văn Chấn, Chi đoàn giáo viên tổ chức Đại hội Chi đoàn nhiệm kỳ 2026–2027. Sau khi nghe báo cáo tổng kết công tác Đoàn và phong trào thanh niên nhiệm kỳ 2025–2026 và phương hướng nhiệm vụ nhiệm kỳ 2026–2027, ý kiến thảo luận của đại biểu và ý kiến chỉ đạo của đồng chí Giàng Thị Phượng – Bí thư Đoàn xã Văn Chấn, Đại hội QUYẾT NGHỊ:\n\n1. Tán thành báo cáo tổng kết nhiệm kỳ 2025–2026 và phương hướng, nhiệm vụ nhiệm kỳ 2026–2027 với chỉ tiêu cơ bản:\nChỉ tiêu chung: 100% đoàn viên thanh niên có bản lĩnh chính trị, ý thức tự tôn dân tộc, đạo đức, nếp sống văn minh; 100% đoàn viên tiếp tục thực hiện “Học tập và làm theo tấm gương đạo đức, phong cách Hồ Chí Minh”; 100% đoàn viên tham gia các đợt học tập chính trị; 100% đoàn viên thanh niên tham gia hoạt động tập thể; 100% không mắc tệ nạn xã hội, không vi phạm pháp luật.\nĐối với đoàn viên cán bộ giáo viên: 100% có phẩm chất đạo đức tốt, lối sống lành mạnh, gương mẫu, đánh giá hoàn thành tốt nhiệm vụ trở lên; 100% có đầy đủ hồ sơ chuyên môn chất lượng cao; 100% giáo viên dạy giỏi cấp trường; giới thiệu cho Đảng 01 đoàn viên ưu tú.\nĐoàn viên học sinh: kết nạp 25 đoàn viên mới; 100% hạnh kiểm tốt, học lực khá trở lên và tiếp tục theo học THPT.\n\n2. Tiếp thu ý kiến chỉ đạo của Đoàn xã Văn Chấn và ý kiến tham luận của đại biểu để bổ sung vào phương hướng, nhiệm vụ và chỉ đạo thực hiện trong nhiệm kỳ 2026–2027.\n\n3. Giao Ban Chấp hành Chi đoàn giáo viên nhiệm kỳ 2026–2027 căn cứ Nghị quyết xây dựng chương trình, kế hoạch và tổ chức thực hiện thắng lợi Nghị quyết Đại hội.\n\nĐại hội kêu gọi toàn thể đoàn viên thanh niên Chi đoàn giáo viên phát huy vai trò xung kích, tình nguyện, đoàn kết nhất trí thực hiện Nghị quyết, xây dựng Chi đoàn vững mạnh về chính trị, tư tưởng, tổ chức, góp phần thực hiện thắng lợi nhiệm vụ chính trị của nhà trường.\n\nNGUỒN: văn bản của Chi đoàn (file NghiQuyet_DaiHoi_ChiDoan_2026-2027.docx, 18/10/2026). Theo dõi thực hiện: chỉ tiêu kết nạp 25 đoàn viên học sinh mới và giới thiệu 01 đoàn viên ưu tú cho Đảng đưa vào mục Nhiệm vụ theo hạn."}], "deployments": [{"id": 13, "documentId": 10, "memberId": 1, "deployedAt": "2026-12-09T07:25:03.334Z", "readAt": null}, {"id": 14, "documentId": 10, "memberId": 2, "deployedAt": "2026-12-09T07:25:03.334Z", "readAt": null}, {"id": 15, "documentId": 10, "memberId": 3, "deployedAt": "2026-12-09T07:25:03.334Z", "readAt": null}, {"id": 16, "documentId": 10, "memberId": 4, "deployedAt": "2026-12-09T07:25:03.334Z", "readAt": null}, {"id": 17, "documentId": 10, "memberId": 5, "deployedAt": "2026-12-09T07:25:03.334Z", "readAt": null}, {"id": 18, "documentId": 6, "memberId": 1, "deployedAt": "2026-12-09T07:25:03.481Z", "readAt": null}, {"id": 19, "documentId": 6, "memberId": 2, "deployedAt": "2026-12-09T07:25:03.481Z", "readAt": null}, {"id": 20, "documentId": 6, "memberId": 3, "deployedAt": "2026-12-09T07:25:03.481Z", "readAt": null}, {"id": 21, "documentId": 6, "memberId": 4, "deployedAt": "2026-12-09T07:25:03.481Z", "readAt": null}, {"id": 22, "documentId": 6, "memberId": 5, "deployedAt": "2026-12-09T07:25:03.481Z", "readAt": null}, {"id": 23, "documentId": 6, "memberId": 7, "deployedAt": "2026-12-09T07:25:03.481Z", "readAt": null}, {"id": 24, "documentId": 6, "memberId": 8, "deployedAt": "2026-12-09T07:25:03.481Z", "readAt": null}, {"id": 25, "documentId": 6, "memberId": 9, "deployedAt": "2026-12-09T07:25:03.481Z", "readAt": null}, {"id": 26, "documentId": 6, "memberId": 10, "deployedAt": "2026-12-09T07:25:03.481Z", "readAt": null}, {"id": 27, "documentId": 6, "memberId": 11, "deployedAt": "2026-12-09T07:25:03.481Z", "readAt": null}, {"id": 28, "documentId": 6, "memberId": 12, "deployedAt": "2026-12-09T07:25:03.481Z", "readAt": null}, {"id": 29, "documentId": 6, "memberId": 13, "deployedAt": "2026-12-09T07:25:03.481Z", "readAt": null}, {"id": 30, "documentId": 6, "memberId": 14, "deployedAt": "2026-12-09T07:25:03.481Z", "readAt": null}, {"id": 31, "documentId": 6, "memberId": 15, "deployedAt": "2026-12-09T07:25:03.481Z", "readAt": null}, {"id": 32, "documentId": 6, "memberId": 16, "deployedAt": "2026-12-09T07:25:03.481Z", "readAt": null}, {"id": 33, "documentId": 6, "memberId": 17, "deployedAt": "2026-12-09T07:25:03.481Z", "readAt": null}, {"id": 34, "documentId": 8, "memberId": 1, "deployedAt": "2026-12-09T07:25:03.560Z", "readAt": null}, {"id": 35, "documentId": 8, "memberId": 2, "deployedAt": "2026-12-09T07:25:03.560Z", "readAt": null}, {"id": 36, "documentId": 8, "memberId": 3, "deployedAt": "2026-12-09T07:25:03.560Z", "readAt": null}, {"id": 37, "documentId": 8, "memberId": 4, "deployedAt": "2026-12-09T07:25:03.560Z", "readAt": null}, {"id": 38, "documentId": 8, "memberId": 5, "deployedAt": "2026-12-09T07:25:03.560Z", "readAt": null}, {"id": 39, "documentId": 8, "memberId": 7, "deployedAt": "2026-12-09T07:25:03.560Z", "readAt": null}, {"id": 40, "documentId": 8, "memberId": 8, "deployedAt": "2026-12-09T07:25:03.560Z", "readAt": null}, {"id": 41, "documentId": 8, "memberId": 9, "deployedAt": "2026-12-09T07:25:03.560Z", "readAt": null}, {"id": 42, "documentId": 8, "memberId": 10, "deployedAt": "2026-12-09T07:25:03.560Z", "readAt": null}, {"id": 43, "documentId": 8, "memberId": 11, "deployedAt": "2026-12-09T07:25:03.560Z", "readAt": null}, {"id": 44, "documentId": 8, "memberId": 12, "deployedAt": "2026-12-09T07:25:03.560Z", "readAt": null}, {"id": 45, "documentId": 8, "memberId": 13, "deployedAt": "2026-12-09T07:25:03.560Z", "readAt": null}, {"id": 46, "documentId": 8, "memberId": 14, "deployedAt": "2026-12-09T07:25:03.560Z", "readAt": null}, {"id": 47, "documentId": 8, "memberId": 15, "deployedAt": "2026-12-09T07:25:03.560Z", "readAt": null}, {"id": 48, "documentId": 8, "memberId": 16, "deployedAt": "2026-12-09T07:25:03.560Z", "readAt": null}, {"id": 49, "documentId": 8, "memberId": 17, "deployedAt": "2026-12-09T07:25:03.560Z", "readAt": null}, {"id": 50, "documentId": 7, "memberId": 1, "deployedAt": "2026-12-09T07:25:17.972Z", "readAt": null}, {"id": 51, "documentId": 7, "memberId": 2, "deployedAt": "2026-12-09T07:25:17.972Z", "readAt": null}, {"id": 52, "documentId": 7, "memberId": 3, "deployedAt": "2026-12-09T07:25:17.972Z", "readAt": null}, {"id": 53, "documentId": 7, "memberId": 4, "deployedAt": "2026-12-09T07:25:17.972Z", "readAt": null}, {"id": 54, "documentId": 7, "memberId": 5, "deployedAt": "2026-12-09T07:25:17.972Z", "readAt": null}, {"id": 55, "documentId": 9, "memberId": 1, "deployedAt": "2026-12-09T07:25:17.998Z", "readAt": null}, {"id": 56, "documentId": 9, "memberId": 2, "deployedAt": "2026-12-09T07:25:17.998Z", "readAt": null}, {"id": 57, "documentId": 9, "memberId": 3, "deployedAt": "2026-12-09T07:25:17.998Z", "readAt": null}, {"id": 58, "documentId": 9, "memberId": 4, "deployedAt": "2026-12-09T07:25:17.998Z", "readAt": null}, {"id": 59, "documentId": 9, "memberId": 5, "deployedAt": "2026-12-09T07:25:17.998Z", "readAt": null}, {"id": 60, "documentId": 9, "memberId": 7, "deployedAt": "2026-12-09T07:25:17.998Z", "readAt": null}, {"id": 61, "documentId": 9, "memberId": 8, "deployedAt": "2026-12-09T07:25:17.998Z", "readAt": null}, {"id": 62, "documentId": 9, "memberId": 9, "deployedAt": "2026-12-09T07:25:17.998Z", "readAt": null}, {"id": 63, "documentId": 9, "memberId": 10, "deployedAt": "2026-12-09T07:25:17.998Z", "readAt": null}, {"id": 64, "documentId": 9, "memberId": 11, "deployedAt": "2026-12-09T07:25:17.998Z", "readAt": null}, {"id": 65, "documentId": 9, "memberId": 12, "deployedAt": "2026-12-09T07:25:17.998Z", "readAt": null}, {"id": 66, "documentId": 9, "memberId": 13, "deployedAt": "2026-12-09T07:25:17.998Z", "readAt": null}, {"id": 67, "documentId": 9, "memberId": 14, "deployedAt": "2026-12-09T07:25:17.998Z", "readAt": null}, {"id": 68, "documentId": 9, "memberId": 15, "deployedAt": "2026-12-09T07:25:17.998Z", "readAt": null}, {"id": 69, "documentId": 9, "memberId": 16, "deployedAt": "2026-12-09T07:25:17.998Z", "readAt": null}, {"id": 70, "documentId": 9, "memberId": 17, "deployedAt": "2026-12-09T07:25:17.998Z", "readAt": null}, {"id": 71, "documentId": 1, "memberId": 1, "deployedAt": "2026-12-09T07:29:50.119Z", "readAt": null}, {"id": 72, "documentId": 1, "memberId": 2, "deployedAt": "2026-12-09T07:29:50.119Z", "readAt": null}, {"id": 73, "documentId": 1, "memberId": 3, "deployedAt": "2026-12-09T07:29:50.119Z", "readAt": null}, {"id": 74, "documentId": 1, "memberId": 4, "deployedAt": "2026-12-09T07:29:50.119Z", "readAt": null}, {"id": 75, "documentId": 1, "memberId": 5, "deployedAt": "2026-12-09T07:29:50.119Z", "readAt": null}, {"id": 76, "documentId": 1, "memberId": 7, "deployedAt": "2026-12-09T07:29:50.119Z", "readAt": null}, {"id": 77, "documentId": 1, "memberId": 8, "deployedAt": "2026-12-09T07:29:50.119Z", "readAt": null}, {"id": 78, "documentId": 1, "memberId": 9, "deployedAt": "2026-12-09T07:29:50.119Z", "readAt": null}, {"id": 79, "documentId": 1, "memberId": 10, "deployedAt": "2026-12-09T07:29:50.119Z", "readAt": null}, {"id": 80, "documentId": 1, "memberId": 11, "deployedAt": "2026-12-09T07:29:50.119Z", "readAt": null}, {"id": 81, "documentId": 1, "memberId": 12, "deployedAt": "2026-12-09T07:29:50.119Z", "readAt": null}, {"id": 82, "documentId": 1, "memberId": 13, "deployedAt": "2026-12-09T07:29:50.119Z", "readAt": null}, {"id": 83, "documentId": 1, "memberId": 14, "deployedAt": "2026-12-09T07:29:50.119Z", "readAt": null}, {"id": 84, "documentId": 1, "memberId": 15, "deployedAt": "2026-12-09T07:29:50.119Z", "readAt": null}, {"id": 85, "documentId": 1, "memberId": 16, "deployedAt": "2026-12-09T07:29:50.119Z", "readAt": null}, {"id": 86, "documentId": 1, "memberId": 17, "deployedAt": "2026-12-09T07:29:50.119Z", "readAt": null}], "tasks": [{"id": 3, "title": "Đăng ký công trình thanh niên của Chi đoàn 12A", "description": "Chọn phần việc, lập danh sách đoàn viên tham gia.", "documentId": null, "assigneeBranchId": 3, "assigneeMemberId": null, "dueDate": "2026-12-07", "status": "todo"}, {"id": 4, "title": "Họp Ban Chấp hành mở rộng đầu tháng", "description": "Đánh giá công tác tháng trước, triển khai nhiệm vụ tháng tới.", "documentId": null, "assigneeBranchId": null, "assigneeMemberId": 2, "dueDate": "2026-12-04", "status": "done"}, {"id": 5, "title": "Giới thiệu 01 đoàn viên ưu tú cho Đảng xem xét kết nạp", "description": "Chỉ tiêu Nghị quyết Chi đoàn giáo viên 2026–2027. Bồi dưỡng, theo dõi đoàn viên ưu tú, hoàn thiện hồ sơ giới thiệu. Hạn đề xuất cuối năm học — Bí thư chỉnh lại.", "documentId": 10, "assigneeBranchId": 1, "assigneeMemberId": null, "dueDate": "2027-05-31", "status": "todo"}, {"id": 6, "title": "Số hóa 100% thông tin đoàn viên lên phần mềm (chỉ tiêu 11 Nghị quyết Đại hội XIII)", "description": "Nhập danh sách đoàn viên thật của Chi đoàn giáo viên thay dữ liệu mẫu, bổ sung ngày sinh, ngày vào Đoàn, chức vụ BCH 2026–2027. Hạn đề xuất — Bí thư chỉnh lại.", "documentId": 6, "assigneeBranchId": 1, "assigneeMemberId": null, "dueDate": "2027-01-31", "status": "doing"}, {"id": 7, "title": "Kết nạp 25 đoàn viên học sinh mới (chỉ tiêu Nghị quyết Chi đoàn 2026–2027)", "description": "Thực hiện quy trình 4 bước theo Hướng dẫn 20-HD/TWĐTN-BTC: tuyên truyền, kế hoạch, bồi dưỡng học Điều lệ, xét kết nạp từng người. Hạn đề xuất đợt 26/3 — Bí thư chỉnh lại theo kế hoạch Đoàn trường.", "documentId": 10, "assigneeBranchId": 1, "assigneeMemberId": null, "dueDate": "2027-03-26", "status": "todo"}], "meetings": [{"id": 1, "branchId": 1, "title": "Sinh hoạt chi đoàn định kì — triển khai công văn tháng Thanh niên", "date": "2026-12-02", "location": "Phòng họp nhà trường"}, {"id": 2, "branchId": 2, "title": "Sinh hoạt chi đoàn — học tập Nghị quyết công tác Đoàn năm học", "date": "2026-11-25", "location": "Phòng học 11A"}], "attendance": [{"id": 1, "meetingId": 1, "memberId": 1, "status": "present"}, {"id": 2, "meetingId": 1, "memberId": 2, "status": "present"}, {"id": 3, "meetingId": 1, "memberId": 3, "status": "present"}, {"id": 4, "meetingId": 1, "memberId": 4, "status": "present"}, {"id": 5, "meetingId": 1, "memberId": 5, "status": "unexcused"}, {"id": 6, "meetingId": 1, "memberId": 6, "status": "excused"}, {"id": 7, "meetingId": 2, "memberId": 7, "status": "present"}, {"id": 8, "meetingId": 2, "memberId": 8, "status": "present"}, {"id": 9, "meetingId": 2, "memberId": 9, "status": "present"}, {"id": 10, "meetingId": 2, "memberId": 10, "status": "present"}, {"id": 11, "meetingId": 2, "memberId": 11, "status": "present"}, {"id": 12, "meetingId": 2, "memberId": 12, "status": "unexcused"}], "evaluations": [{"id": 1, "memberId": 1, "year": "2025–2026", "grade": "xuat_sac", "reward": "Giấy khen của Đoàn cấp trên (mẫu)", "note": ""}, {"id": 2, "memberId": 2, "year": "2025–2026", "grade": "xuat_sac", "reward": "", "note": ""}, {"id": 3, "memberId": 3, "year": "2025–2026", "grade": "kha", "reward": "", "note": ""}, {"id": 4, "memberId": 4, "year": "2025–2026", "grade": "kha", "reward": "", "note": ""}, {"id": 5, "memberId": 5, "year": "2025–2026", "grade": "trung_binh", "reward": "", "note": ""}, {"id": 6, "memberId": 6, "year": "2025–2026", "grade": "kha", "reward": "", "note": ""}, {"id": 7, "memberId": 7, "year": "2025–2026", "grade": "xuat_sac", "reward": "", "note": ""}, {"id": 8, "memberId": 8, "year": "2025–2026", "grade": "xuat_sac", "reward": "", "note": ""}, {"id": 9, "memberId": 9, "year": "2025–2026", "grade": "kha", "reward": "", "note": ""}, {"id": 10, "memberId": 13, "year": "2025–2026", "grade": "kha", "reward": "", "note": ""}, {"id": 11, "memberId": 14, "year": "2025–2026", "grade": "trung_binh", "reward": "", "note": ""}, {"id": 12, "memberId": 15, "year": "2025–2026", "grade": "kha", "reward": "", "note": ""}]};
+const LS_KEY = "qldv_data_v1";
+let DB = null, MODE = "seed", role = "admin", meId = 1, view = "overview";
+let docFilter = "all", memberBranchFilter = "", memberStatusFilter = "";
+let openDocId = null, searchHits = [], searchIdx = -1, searchQuery = "";
+let editing = {}; // {member:id|null|undefined...}
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KIND = {dieu_le:"Điều lệ", nghi_quyet:"Nghị quyết", cong_van:"Công văn – Hướng dẫn"};
+const MSTATUS = {active:"Đang sinh hoạt", exempt:"Miễn sinh hoạt", transferred:"Chuyển sinh hoạt"};
+const TSTATUS = {todo:"Chưa làm", doing:"Đang làm", done:"Đã xong"};
+const ASTAT = {present:"Có mặt", excused:"Vắng có phép", unexcused:"Vắng không phép"};
+const GRADE = {xuat_sac:"Xuất sắc", kha:"Khá", trung_binh:"Trung bình"};
+const branchName = id => (DB.branches.find(b=>b.id==id)||{}).name || "—";
+const memberName = id => (DB.members.find(m=>m.id==id)||{}).name || "—";
+const docTitle = id => (DB.documents.find(d=>d.id==id)||{}).title || "—";
+const isSample = m => /mẫu minh họa/i.test(m.note||"");
+const fmtDate = d => { if(!d) return "—"; const p=String(d).slice(0,10).split("-"); return p.length===3 ? p[2]+"/"+p[1]+"/"+p[0] : d; };
+const todayStr = () => new Date().toISOString().slice(0,10);
+function norm(s){ // bỏ dấu, giữ map vị trí
+  s = String(s||""); let out="", map=[];
+  for(let i=0;i<s.length;i++){ const c=s[i].normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();
+    for(const ch of c){ out+=ch; map.push(i); } }
+  return {text:out, map};
+}
+const noAccent = s => norm(s).text;
+
+/* ---------- Tầng dữ liệu ---------- */
+async function apiPost(payload){
+  const r = await fetch(window.API_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload)});
+  return r.json();
+}
+async function loadData(){
+  if(window.API_URL){
+    try{
+      const r = await fetch(window.API_URL); const j = await r.json();
+      if(j.ok && j.data){ DB = j.data; MODE="api"; return; }
+      throw new Error("API trả về không hợp lệ");
+    }catch(e){ MODE="seed-fallback"; }
+  } else MODE = "local";
+  const saved = localStorage.getItem(LS_KEY);
+  DB = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(SEED));
+}
+function persistLocal(){ if(MODE!=="api") localStorage.setItem(LS_KEY, JSON.stringify(DB)); }
+function showBanner(){
+  const b = $("#banner");
+  if(MODE==="api"){ b.className=""; b.textContent=""; return; }
+  b.className="show";
+  b.textContent = MODE==="seed-fallback"
+    ? "Không kết nối được dữ liệu dùng chung — phần mềm đang chạy dữ liệu dự phòng trên máy này. Thay đổi chỉ lưu trên máy này."
+    : "Đang chạy dữ liệu dự phòng trên máy này (chưa nối Google Sheets dùng chung). Thay đổi chỉ lưu trên máy này, máy khác không thấy.";
+}
+async function upsert(table,row){
+  if(MODE==="api"){ const r = await apiPost({action:"upsert",table,row}); if(r.ok) row.id=r.id; await refreshFromApi(); return row; }
+  if(!row.id){ row.id = DB[table].reduce((m,x)=>Math.max(m,x.id||0),0)+1; DB[table].push(row); }
+  else { const i=DB[table].findIndex(x=>x.id==row.id); if(i>=0) DB[table][i]={...DB[table][i],...row}; else DB[table].push(row); }
+  persistLocal(); return row;
+}
+async function delRow(table,id){
+  if(MODE==="api"){ await apiPost({action:"delete",table,id}); await refreshFromApi(); return; }
+  DB[table] = DB[table].filter(x=>x.id!=id); persistLocal();
+}
+async function refreshFromApi(){ if(MODE!=="api") return; const r=await fetch(window.API_URL); const j=await r.json(); if(j.ok) DB=j.data; }
+async function confirmRead(documentId,memberId){
+  if(MODE==="api"){ await apiPost({action:"confirmRead",documentId,memberId}); await refreshFromApi(); }
+  else { const d=DB.deployments.find(x=>x.documentId==documentId&&x.memberId==memberId); if(d){ d.readAt=new Date().toISOString(); persistLocal(); } }
+  render();
+}
+async function deployDoc(documentId,branchIds,memberIds){
+  if(MODE==="api"){ await apiPost({action:"deploy",documentId,branchIds,memberIds}); await refreshFromApi(); }
+  else{
+    const targets=new Set(memberIds.map(Number));
+    branchIds.forEach(b=>DB.members.filter(m=>m.branchId==b).forEach(m=>targets.add(m.id)));
+    targets.forEach(mid=>{ if(!DB.deployments.some(d=>d.documentId==documentId&&d.memberId==mid))
+      DB.deployments.push({id:DB.deployments.reduce((mx,x)=>Math.max(mx,x.id),0)+1,documentId,memberId:mid,deployedAt:new Date().toISOString(),readAt:null}); });
+    persistLocal();
+  }
+  render();
+}
+async function setAttendance(meetingId,memberId,status){
+  if(MODE==="api"){ await apiPost({action:"setAttendance",meetingId,memberId,status}); await refreshFromApi(); }
+  else{ const a=DB.attendance.find(x=>x.meetingId==meetingId&&x.memberId==memberId);
+    if(a) a.status=status; else DB.attendance.push({id:DB.attendance.reduce((mx,x)=>Math.max(mx,x.id),0)+1,meetingId,memberId,status});
+    persistLocal(); }
+  render();
+}
+/* ---------- Điều hướng ---------- */
+const NAV_ADMIN = [["overview","Tổng quan"],["members","Đoàn viên"],["branches","Chi đoàn"],["meetings","Sinh hoạt & điểm danh"],["docs","Công văn & Điều lệ"],["tasks","Nhiệm vụ"],["evals","Đánh giá xếp loại"],["report","Báo cáo"]];
+const NAV_MEMBER = [["overview","Tổng quan"],["mydocs","Văn bản của tôi"],["tasks","Nhiệm vụ"],["meetings","Sinh hoạt & điểm danh"],["docs","Kho văn bản"]];
+function setRole(r){ role=r; $("#roleAdmin").classList.toggle("on",r==="admin"); $("#roleMember").classList.toggle("on",r==="member");
+  $("#meSelect").classList.toggle("hidden",r!=="member"); view="overview"; openDocId=null; render(); }
+function setMe(v){ meId=Number(v); render(); }
+function go(v){ view=v; if(v!=="docs"&&v!=="mydocs") openDocId=null; render(); }
+function renderNav(){
+  const items = role==="admin"?NAV_ADMIN:NAV_MEMBER;
+  $("#sidenav").innerHTML = items.map(([v,l])=>`<button class="${view===v?'on':''}" onclick="go('${v}')">${l}</button>`).join("");
+  const sel=$("#meSelect"); const cur=sel.value;
+  sel.innerHTML = DB.members.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join("");
+  sel.value = cur && DB.members.some(m=>m.id==cur) ? cur : meId; meId=Number(sel.value||meId);
+}
+function render(){
+  renderNav(); showBanner();
+  const m=$("#main");
+  if(openDocId!=null){ m.innerHTML=viewDoc(openDocId); afterDocRender(); return; }
+  ({overview:viewOverview,members:viewMembers,branches:viewBranches,meetings:viewMeetings,docs:viewDocs,mydocs:viewMyDocs,tasks:viewTasks,evals:viewEvals,report:viewReport}[view]||viewOverview).call(null);
+}
+function setMain(html){ $("#main").innerHTML=html; }
+
+/* ---------- Tổng quan ---------- */
+function viewOverview(){
+  const total=DB.members.length, active=DB.members.filter(m=>m.status==="active").length;
+  const real=DB.members.filter(m=>!isSample(m)).length;
+  const dep=DB.deployments.length, read=DB.deployments.filter(d=>d.readAt).length;
+  const overdue=DB.tasks.filter(t=>t.status!=="done"&&t.dueDate<todayStr()).length;
+  const doing=DB.tasks.filter(t=>t.status==="doing").length;
+  let h=`<h2>Tổng quan</h2><div class="cards">
+    <div class="card"><div class="n">${total}</div><div class="l">Đoàn viên (${real} hồ sơ thật, ${total-real} mẫu minh họa)</div></div>
+    <div class="card"><div class="n">${DB.branches.length}</div><div class="l">Chi đoàn</div></div>
+    <div class="card"><div class="n">${DB.documents.length}</div><div class="l">Văn bản trong kho</div></div>
+    <div class="card"><div class="n">${read}/${dep}</div><div class="l">Lượt đã xác nhận đọc văn bản</div></div>
+    <div class="card"><div class="n">${doing}</div><div class="l">Nhiệm vụ đang làm</div></div>
+    <div class="card"><div class="n" style="color:${overdue?'var(--red)':'var(--blue)'}">${overdue}</div><div class="l">Nhiệm vụ quá hạn</div></div></div>`;
+  if(role==="member"){
+    const mine=DB.deployments.filter(d=>d.memberId==meId), unread=mine.filter(d=>!d.readAt).length;
+    h+=`<div class="comment"><b>Xin chào ${esc(memberName(meId))}</b> — bạn có ${mine.length} văn bản được triển khai, ${unread} văn bản chưa xác nhận đã đọc. Vào mục “Văn bản của tôi” để đọc và xác nhận.</div>`;
+  }
+  h+=`<h3>Nhiệm vụ sắp đến hạn / quá hạn</h3>`+taskTable(DB.tasks.filter(t=>t.status!=="done").sort((a,b)=>a.dueDate<b.dueDate?-1:1).slice(0,6),false);
+  h+=`<h3>Văn bản mới trong kho</h3>`+docItems([...DB.documents].sort((a,b)=>b.issuedDate<a.issuedDate?-1:1).slice(0,3));
+  setMain(h);
+}
+
+/* ---------- Đoàn viên ---------- */
+function viewMembers(){
+  let list=DB.members.filter(m=>(!memberBranchFilter||m.branchId==memberBranchFilter)&&(!memberStatusFilter||m.status==memberStatusFilter));
+  let h=`<h2>Đoàn viên (${list.length}/${DB.members.length})</h2>
+  <div class="toolbar"><label>Chi đoàn <select onchange="memberBranchFilter=this.value;render()"><option value="">Tất cả</option>${DB.branches.map(b=>`<option value="${b.id}" ${memberBranchFilter==b.id?'selected':''}>${esc(b.name)}</option>`).join("")}</select></label>
+  <label>Trạng thái <select onchange="memberStatusFilter=this.value;render()"><option value="">Tất cả</option>${Object.entries(MSTATUS).map(([k,v])=>`<option value="${k}" ${memberStatusFilter==k?'selected':''}>${v}</option>`).join("")}</select></label>
+  ${role==="admin"?`<button class="btn primary" onclick="editing.member={};render()">+ Thêm đoàn viên</button>`:""}</div>`;
+  if(editing.member!==undefined && role==="admin") h+=memberForm(editing.member);
+  h+=`<table><tr><th>Họ và tên</th><th>Chi đoàn</th><th>Chức vụ</th><th>Ngày sinh</th><th>Ngày vào Đoàn</th><th>Trạng thái</th><th>Điện thoại</th><th></th></tr>`+
+   list.map(m=>`<tr><td><b>${esc(m.name)}</b>${isSample(m)?' <span class="tag sample">mẫu</span>':''}<div class="meta">${esc(m.note||"")}</div></td><td>${esc(branchName(m.branchId))}</td><td>${esc(m.position||"")}</td><td>${fmtDate(m.birthDate)}</td><td>${fmtDate(m.joinDate)}</td><td><span class="tag ${m.status==='active'?'ok':m.status==='exempt'?'warn':'bad'}">${MSTATUS[m.status]||m.status}</span></td><td>${esc(m.phone||"")}</td>
+   <td>${role==="admin"?`<button class="btn small" onclick="editMember(${m.id})">Sửa</button> <button class="btn small danger" onclick="delMember(${m.id})">Xóa</button>`:""}</td></tr>`).join("")+`</table>`;
+  setMain(h);
+}
+function memberForm(m){
+  return `<form class="box" onsubmit="return saveMember(event,${m.id||0})"><b>${m.id?"Sửa hồ sơ":"Thêm đoàn viên"}</b>
+  <div class="row"><div><label>Họ và tên *</label><input name="name" required value="${esc(m.name||"")}"></div>
+  <div><label>Chi đoàn *</label><select name="branchId">${DB.branches.map(b=>`<option value="${b.id}" ${m.branchId==b.id?'selected':''}>${esc(b.name)}</option>`).join("")}</select></div>
+  <div><label>Chức vụ</label><input name="position" value="${esc(m.position||"Đoàn viên")}"></div></div>
+  <div class="row"><div><label>Ngày sinh</label><input type="date" name="birthDate" value="${esc(m.birthDate||"")}"></div>
+  <div><label>Ngày vào Đoàn</label><input type="date" name="joinDate" value="${esc(m.joinDate||"")}"></div>
+  <div><label>Trạng thái</label><select name="status">${Object.entries(MSTATUS).map(([k,v])=>`<option value="${k}" ${m.status==k?'selected':''}>${v}</option>`).join("")}</select></div>
+  <div><label>Số điện thoại</label><input name="phone" value="${esc(m.phone||"")}"></div></div>
+  <label>Ghi chú</label><input name="note" value="${esc(m.note||"")}">
+  <div style="margin-top:10px"><button class="btn primary" type="submit">Lưu hồ sơ</button> <button class="btn" type="button" onclick="editing.member=undefined;render()">Hủy</button></div></form>`;
+}
+function editMember(id){ editing.member={...DB.members.find(m=>m.id==id)}; render(); window.scrollTo(0,0); }
+async function saveMember(e,id){ e.preventDefault(); const f=new FormData(e.target);
+  const row={name:f.get("name"),branchId:Number(f.get("branchId")),position:f.get("position"),birthDate:f.get("birthDate")||null,joinDate:f.get("joinDate")||null,status:f.get("status"),phone:f.get("phone"),note:f.get("note")};
+  if(id) row.id=id; await upsert("members",row); editing.member=undefined; render(); return false; }
+async function delMember(id){ if(!confirm("Xóa hồ sơ đoàn viên "+memberName(id)+"?")) return; await delRow("members",id); render(); }
+
+/* ---------- Chi đoàn ---------- */
+function viewBranches(){
+  let h=`<h2>Chi đoàn</h2>${role==="admin"?`<div class="toolbar"><button class="btn primary" onclick="editing.branch={};render()">+ Thêm chi đoàn</button></div>`:""}`;
+  if(editing.branch!==undefined&&role==="admin") h+=branchForm(editing.branch);
+  h+=`<table><tr><th>Chi đoàn</th><th>Bí thư</th><th>Lịch sinh hoạt</th><th>Đoàn viên</th><th>Ghi chú</th><th></th></tr>`+
+   DB.branches.map(b=>`<tr><td><b>${esc(b.name)}</b></td><td>${esc(b.secretary||"—")}</td><td>${esc(b.schedule||"—")}</td><td>${DB.members.filter(m=>m.branchId==b.id).length}</td><td>${esc(b.note||"")}</td>
+   <td>${role==="admin"?`<button class="btn small" onclick="editBranch(${b.id})">Sửa</button> <button class="btn small danger" onclick="delBranch(${b.id})">Xóa</button>`:""}</td></tr>`).join("")+`</table>`;
+  setMain(h);
+}
+function branchForm(b){ return `<form class="box" onsubmit="return saveBranch(event,${b.id||0})"><b>${b.id?"Sửa chi đoàn":"Thêm chi đoàn"}</b>
+  <div class="row"><div><label>Tên chi đoàn *</label><input name="name" required value="${esc(b.name||"")}"></div>
+  <div><label>Bí thư</label><input name="secretary" value="${esc(b.secretary||"")}"></div>
+  <div><label>Lịch sinh hoạt</label><input name="schedule" value="${esc(b.schedule||"")}"></div></div>
+  <label>Ghi chú</label><input name="note" value="${esc(b.note||"")}">
+  <div style="margin-top:10px"><button class="btn primary" type="submit">Lưu</button> <button class="btn" type="button" onclick="editing.branch=undefined;render()">Hủy</button></div></form>`; }
+function editBranch(id){ editing.branch={...DB.branches.find(b=>b.id==id)}; render(); }
+async function saveBranch(e,id){ e.preventDefault(); const f=new FormData(e.target);
+  const row={name:f.get("name"),secretary:f.get("secretary"),schedule:f.get("schedule"),note:f.get("note")}; if(id)row.id=id;
+  await upsert("branches",row); editing.branch=undefined; render(); return false; }
+async function delBranch(id){ if(DB.members.some(m=>m.branchId==id)){ alert("Chi đoàn còn đoàn viên, không xóa được."); return; }
+  if(!confirm("Xóa "+branchName(id)+"?")) return; await delRow("branches",id); render(); }
+
+/* ---------- Sinh hoạt & điểm danh ---------- */
+function viewMeetings(){
+  let h=`<h2>Sinh hoạt &amp; điểm danh</h2>${role==="admin"?`<div class="toolbar"><button class="btn primary" onclick="editing.meeting={};render()">+ Tạo buổi sinh hoạt</button></div>`:""}`;
+  if(editing.meeting!==undefined&&role==="admin") h+=`<form class="box" onsubmit="return saveMeeting(event)"><b>Tạo buổi sinh hoạt</b>
+   <div class="row"><div><label>Tiêu đề *</label><input name="title" required></div>
+   <div><label>Chi đoàn</label><select name="branchId">${DB.branches.map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join("")}</select></div>
+   <div><label>Ngày</label><input type="date" name="date" value="${todayStr()}"></div>
+   <div><label>Địa điểm</label><input name="location"></div></div>
+   <div style="margin-top:10px"><button class="btn primary" type="submit">Tạo buổi</button> <button class="btn" type="button" onclick="editing.meeting=undefined;render()">Hủy</button></div></form>`;
+  [...DB.meetings].sort((a,b)=>b.date<a.date?-1:1).forEach(mt=>{
+    const mems=DB.members.filter(m=>m.branchId==mt.branchId);
+    const att=DB.attendance.filter(a=>a.meetingId==mt.id);
+    const present=att.filter(a=>a.status==="present").length;
+    h+=`<div class="card" style="margin-bottom:12px"><b>${esc(mt.title)}</b><div class="meta">${esc(branchName(mt.branchId))} • ${fmtDate(mt.date)} • ${esc(mt.location||"")} • Có mặt ${present}/${att.length||mems.length}</div>
+    <table><tr><th>Đoàn viên</th><th>Điểm danh</th></tr>${mems.map(m=>{ const a=att.find(x=>x.memberId==m.id); const st=a?a.status:"";
+      return `<tr><td>${esc(m.name)}${isSample(m)?' <span class="tag sample">mẫu</span>':''}</td><td>${role==="admin"?`<select onchange="setAttendance(${mt.id},${m.id},this.value)"><option value="">— chưa điểm danh —</option>${Object.entries(ASTAT).map(([k,v])=>`<option value="${k}" ${st===k?'selected':''}>${v}</option>`).join("")}</select>`:`<span class="tag ${st==='present'?'ok':st==='excused'?'warn':st?'bad':''}">${ASTAT[st]||"Chưa điểm danh"}</span>`}</td></tr>`;}).join("")}</table>
+    ${role==="admin"?`<button class="btn small danger" onclick="delMeeting(${mt.id})">Xóa buổi</button>`:""}</div>`;
+  });
+  setMain(h);
+}
+async function saveMeeting(e){ e.preventDefault(); const f=new FormData(e.target);
+  await upsert("meetings",{title:f.get("title"),branchId:Number(f.get("branchId")),date:f.get("date"),location:f.get("location")});
+  editing.meeting=undefined; render(); return false; }
+async function delMeeting(id){ if(!confirm("Xóa buổi sinh hoạt này?")) return; await delRow("meetings",id); render(); }
+
+/* ---------- Văn bản ---------- */
+function docItems(list){
+  return `<div class="doclist">`+list.map(d=>{ const dep=DB.deployments.filter(x=>x.documentId==d.id), rd=dep.filter(x=>x.readAt).length;
+    return `<div class="item"><b>${esc(d.title)}</b> <span class="tag">${KIND[d.kind]||d.kind}</span>
+    <div class="meta">${esc(d.code||"")} • ${esc(d.issuer||"")} • Ban hành ${fmtDate(d.issuedDate)} • Triển khai ${dep.length} lượt, đã đọc ${rd}</div>
+    <div style="margin-top:6px"><button class="btn small primary" onclick="openDoc(${d.id})">Đọc văn bản</button></div></div>`;}).join("")+`</div>`;
+}
+function viewDocs(){
+  const counts={all:DB.documents.length,dieu_le:0,nghi_quyet:0,cong_van:0}; DB.documents.forEach(d=>counts[d.kind]++);
+  const list=DB.documents.filter(d=>docFilter==="all"||d.kind===docFilter);
+  let h=`<h2>Công văn &amp; Điều lệ</h2><div class="toolbar">${[["all","Tất cả"],["dieu_le","Điều lệ"],["nghi_quyet","Nghị quyết"],["cong_van","Công văn – Hướng dẫn"]].map(([k,l])=>`<button class="btn ${docFilter===k?'primary':''}" onclick="docFilter='${k}';render()">${l} (${counts[k]})</button>`).join("")}
+  ${role==="admin"?`<button class="btn" onclick="editing.doc={};render()">+ Thêm văn bản</button>`:""}</div>`;
+  if(editing.doc!==undefined&&role==="admin") h+=docForm(editing.doc);
+  h+=docItems(list); setMain(h);
+}
+function viewMyDocs(){
+  const mine=DB.deployments.filter(d=>d.memberId==meId);
+  let h=`<h2>Văn bản của tôi — ${esc(memberName(meId))}</h2><p class="note">Văn bản được triển khai tới bạn. Đọc xong bấm “Xác nhận đã đọc” để Bí thư theo dõi.</p>`;
+  if(!mine.length) h+=`<p>Chưa có văn bản nào được triển khai tới bạn.</p>`;
+  h+=`<div class="doclist">`+mine.map(dep=>{ const d=DB.documents.find(x=>x.id==dep.documentId); if(!d) return "";
+    return `<div class="item"><b>${esc(d.title)}</b> <span class="tag">${KIND[d.kind]||d.kind}</span>
+    <div class="meta">Triển khai ${fmtDate(dep.deployedAt)} • ${dep.readAt?'<span class="tag ok">Đã đọc '+fmtDate(dep.readAt)+'</span>':'<span class="tag warn">Chưa xác nhận đọc</span>'}</div>
+    <div style="margin-top:6px"><button class="btn small primary" onclick="openDoc(${d.id})">Đọc văn bản</button>
+    ${dep.readAt?"":`<button class="btn small" onclick="confirmRead(${d.id},${meId})">Xác nhận đã đọc</button>`}</div></div>`;}).join("")+`</div>`;
+  setMain(h);
+}
+function docForm(d){ return `<form class="box" onsubmit="return saveDoc(event,${d.id||0})"><b>${d.id?"Sửa văn bản":"Thêm văn bản"}</b>
+  <div class="row"><div><label>Tiêu đề *</label><input name="title" required value="${esc(d.title||"")}"></div>
+  <div><label>Loại</label><select name="kind">${Object.entries(KIND).map(([k,v])=>`<option value="${k}" ${d.kind==k?'selected':''}>${v}</option>`).join("")}</select></div>
+  <div><label>Số/ký hiệu</label><input name="code" value="${esc(d.code||"")}"></div></div>
+  <div class="row"><div><label>Cơ quan ban hành</label><input name="issuer" value="${esc(d.issuer||"")}"></div>
+  <div><label>Ngày ban hành</label><input type="date" name="issuedDate" value="${esc(d.issuedDate||"")}"></div></div>
+  <label>Nội dung (dán toàn văn; ghi nguồn ở cuối)</label><textarea name="content" rows="8">${esc(d.content||"")}</textarea>
+  <div style="margin-top:10px"><button class="btn primary" type="submit">Lưu văn bản</button> <button class="btn" type="button" onclick="editing.doc=undefined;render()">Hủy</button></div></form>`; }
+async function saveDoc(e,id){ e.preventDefault(); const f=new FormData(e.target);
+  const row={title:f.get("title"),kind:f.get("kind"),code:f.get("code"),issuer:f.get("issuer"),issuedDate:f.get("issuedDate"),content:f.get("content")};
+  if(id)row.id=id; await upsert("documents",row); editing.doc=undefined; render(); return false; }
+function openDoc(id){ openDocId=id; searchQuery=""; searchHits=[]; searchIdx=-1; render(); window.scrollTo(0,0); }
+function closeDoc(){ openDocId=null; render(); }
+function docParagraphs(d){ return String(d.content||"").split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean); }
+function tocLabel(p){
+  const first=p.split("\n")[0];
+  const cut=first.search(/[:—]/); const head=(cut>0?first.slice(0,cut):first).trim();
+  const letters=head.replace(/[^A-Za-zÀ-ỹ]/g,""); if(letters.length<4||head.length>95) return null;
+  const up=letters.replace(/[^A-ZÀ-Ỹ]/g,"").length;
+  return up/letters.length>0.7 ? head : null;
+}
+function isHead(p){ return !!tocLabel(p); }
+function sourceBox(d){
+  const m=String(d.content||"").match(/NGUỒN[^\n]*(?:\n(?!\n)[^\n]*)*/);
+  let src = m?m[0]:"";
+  if(!src){ const u=String(d.content||"").match(/https?:\/\/\S+/g); src=u?("NGUỒN: "+u.join(" • ")):""; }
+  if(!src) return "";
+  const html=esc(src).replace(/(https?:\/\/[^\s•]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+  return `<div class="srcbox"><b>Nguồn văn bản:</b> ${html}</div>`;
+}
+function viewDoc(id){
+  const d=DB.documents.find(x=>x.id==id); if(!d) return "<p>Không tìm thấy văn bản.</p>";
+  const paras=docParagraphs(d);
+  const toc=paras.map((p,i)=>{ const l=tocLabel(p); return l?`<button onclick="jumpTo(${i})">${esc(l)}</button>`:""; }).join("");
+  const dep=DB.deployments.filter(x=>x.documentId==id), rd=dep.filter(x=>x.readAt).length;
+  const myDep = role==="member" ? dep.find(x=>x.memberId==meId) : null;
+  let h=`<button class="btn small" onclick="closeDoc()">← Quay lại danh sách</button>
+  <h2 style="margin-top:10px">${esc(d.title)}</h2>
+  <div class="meta">Loại: ${KIND[d.kind]||d.kind} • Số/ký hiệu: ${esc(d.code||"—")} • Cơ quan ban hành: ${esc(d.issuer||"—")} • Ngày ban hành: ${fmtDate(d.issuedDate)} • Triển khai ${dep.length} lượt — đã đọc ${rd} (${dep.length?Math.round(rd/dep.length*100):0}%)</div>
+  ${sourceBox(d)}
+  <div class="toolbar"><input type="search" id="docSearch" placeholder="Tìm trong văn bản (không cần dấu)…" value="${esc(searchQuery)}" onkeydown="if(event.key==='Enter')doSearch()" style="min-width:260px">
+  <button class="btn" onclick="doSearch()">Tìm</button><span id="searchInfo" class="note"></span>
+  <button class="btn small" onclick="stepHit(-1)">← Kết quả trước</button><button class="btn small" onclick="stepHit(1)">Kết quả tiếp →</button>
+  ${role==="admin"?`<button class="btn small" onclick="editing.doc={...DB.documents.find(x=>x.id==${id})};openDocId=null;view='docs';render()">Sửa văn bản</button>
+  <button class="btn small danger" onclick="delDoc(${id})">Xóa</button>`:""}
+  ${myDep&&!myDep.readAt?`<button class="btn primary" onclick="confirmRead(${id},${meId})">Xác nhận đã đọc</button>`:""}
+  ${myDep&&myDep.readAt?`<span class="tag ok">Bạn đã xác nhận đọc ${fmtDate(myDep.readAt)}</span>`:""}</div>
+  <div class="reader"><div class="toc"><b>Mục lục</b>${toc||'<div class="note">Văn bản không có mục con.</div>'}</div>
+  <div class="docbody" id="docBody">${paras.map((p,i)=>`<p class="${isHead(p)?'head':''}" id="sec-${i}">${esc(p)}</p>`).join("")}</div></div>`;
+  if(role==="admin"){
+    h+=`<h3>Triển khai văn bản</h3><form class="box" onsubmit="return doDeploy(event,${id})">
+    <label>Triển khai tới chi đoàn</label><div>${DB.branches.map(b=>`<label style="display:inline-block;margin-right:14px"><input type="checkbox" name="br" value="${b.id}"> ${esc(b.name)}</label>`).join("")}</div>
+    <label>Hoặc từng đoàn viên</label><select name="mem" multiple size="5" style="width:100%">${DB.members.map(m=>`<option value="${m.id}">${esc(m.name)} — ${esc(branchName(m.branchId))}</option>`).join("")}</select>
+    <div style="margin-top:8px"><button class="btn primary" type="submit">Triển khai</button></div></form>
+    <h3>Theo dõi đã đọc (${rd}/${dep.length})</h3><table><tr><th>Đoàn viên</th><th>Chi đoàn</th><th>Ngày triển khai</th><th>Trạng thái</th></tr>
+    ${dep.map(x=>`<tr><td>${esc(memberName(x.memberId))}</td><td>${esc(branchName((DB.members.find(m=>m.id==x.memberId)||{}).branchId))}</td><td>${fmtDate(x.deployedAt)}</td><td>${x.readAt?'<span class="tag ok">Đã đọc '+fmtDate(x.readAt)+'</span>':'<span class="tag warn">Chưa đọc</span>'}</td></tr>`).join("")}</table>`;
+  }
+  return h;
+}
+function jumpTo(i){ const el=document.getElementById("sec-"+i); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); }
+function afterDocRender(){ if(searchQuery) applySearch(false); }
+function doSearch(){ searchQuery=$("#docSearch").value.trim(); applySearch(true); }
+function applySearch(scroll){
+  const body=$("#docBody"); if(!body) return;
+  body.querySelectorAll("p").forEach(p=>{ p.innerHTML=esc(p.textContent); });
+  searchHits=[]; searchIdx=-1;
+  const info=$("#searchInfo");
+  if(!searchQuery){ if(info) info.textContent=""; return; }
+  const q=noAccent(searchQuery);
+  body.querySelectorAll("p").forEach(p=>{
+    const text=p.textContent, n=norm(text); let idx=0, html="", last=0;
+    while(true){ const f=n.text.indexOf(q,idx); if(f<0) break;
+      const s=n.map[f], e=n.map[f+q.length-1]+1;
+      html+=esc(text.slice(last,s))+`<mark data-hit="${searchHits.length}">`+esc(text.slice(s,e))+"</mark>";
+      searchHits.push(searchHits.length); last=e; idx=f+q.length; }
+    html+=esc(text.slice(last)); p.innerHTML=html;
+  });
+  if(info) info.textContent = searchHits.length?`Tìm thấy ${searchHits.length} kết quả`:"Không tìm thấy kết quả nào";
+  if(searchHits.length) stepHit(1);
+}
+function stepHit(dir){
+  const marks=document.querySelectorAll("#docBody mark"); if(!marks.length) return;
+  searchIdx=(searchIdx+dir+marks.length)%marks.length;
+  marks.forEach((m,i)=>m.classList.toggle("cur",i===searchIdx));
+  marks[searchIdx].scrollIntoView({behavior:"smooth",block:"center"});
+  const info=$("#searchInfo"); if(info) info.textContent=`Kết quả ${searchIdx+1}/${marks.length}`;
+}
+async function doDeploy(e,id){ e.preventDefault(); const f=new FormData(e.target);
+  const br=f.getAll("br").map(Number), mem=f.getAll("mem").map(Number);
+  if(!br.length&&!mem.length){ alert("Chọn ít nhất một chi đoàn hoặc đoàn viên."); return false; }
+  await deployDoc(id,br,mem); return false; }
+async function delDoc(id){ if(!confirm("Xóa văn bản này khỏi kho?")) return; openDocId=null; await delRow("documents",id); view="docs"; render(); }
+
+/* ---------- Nhiệm vụ ---------- */
+function taskTable(list,editable){
+  if(!list.length) return `<p class="note">Chưa có nhiệm vụ nào.</p>`;
+  return `<table><tr><th>Nhiệm vụ</th><th>Giao cho</th><th>Văn bản liên quan</th><th>Hạn</th><th>Trạng thái</th><th></th></tr>`+
+  list.map(t=>{ const late=t.status!=="done"&&t.dueDate<todayStr();
+    return `<tr><td><b>${esc(t.title)}</b><div class="meta">${esc(t.description||"")}</div></td>
+    <td>${t.assigneeMemberId?esc(memberName(t.assigneeMemberId)):t.assigneeBranchId?esc(branchName(t.assigneeBranchId)):"—"}</td>
+    <td>${t.documentId?esc(docTitle(t.documentId)):"—"}</td>
+    <td>${fmtDate(t.dueDate)}${late?' <span class="tag bad">QUÁ HẠN</span>':""}</td>
+    <td><span class="tag ${t.status==='done'?'ok':t.status==='doing'?'warn':''}">${TSTATUS[t.status]||t.status}</span></td>
+    <td>${editable?`<select onchange="setTaskStatus(${t.id},this.value)">${Object.entries(TSTATUS).map(([k,v])=>`<option value="${k}" ${t.status===k?'selected':''}>${v}</option>`).join("")}</select>
+    <button class="btn small" onclick="editTask(${t.id})">Sửa</button> <button class="btn small danger" onclick="delTask(${t.id})">Xóa</button>`:""}</td></tr>`;}).join("")+`</table>`;
+}
+function viewTasks(){
+  let list=[...DB.tasks].sort((a,b)=>a.dueDate<b.dueDate?-1:1);
+  if(role==="member"){ const myBranch=(DB.members.find(m=>m.id==meId)||{}).branchId;
+    list=list.filter(t=>t.assigneeMemberId==meId||t.assigneeBranchId==myBranch); }
+  let h=`<h2>Nhiệm vụ</h2>${role==="admin"?`<div class="toolbar"><button class="btn primary" onclick="editing.task={};render()">+ Thêm nhiệm vụ</button></div>`:""}`;
+  if(editing.task!==undefined&&role==="admin") h+=taskForm(editing.task);
+  h+=taskTable(list,role==="admin");
+  setMain(h);
+}
+function taskForm(t){ return `<form class="box" onsubmit="return saveTask(event,${t.id||0})"><b>${t.id?"Sửa nhiệm vụ":"Thêm nhiệm vụ"}</b>
+  <div class="row"><div><label>Tiêu đề *</label><input name="title" required value="${esc(t.title||"")}"></div>
+  <div><label>Hạn hoàn thành *</label><input type="date" name="dueDate" required value="${esc(t.dueDate||"")}"></div>
+  <div><label>Trạng thái</label><select name="status">${Object.entries(TSTATUS).map(([k,v])=>`<option value="${k}" ${t.status==k?'selected':''}>${v}</option>`).join("")}</select></div></div>
+  <div class="row"><div><label>Giao cho chi đoàn</label><select name="assigneeBranchId"><option value="">—</option>${DB.branches.map(b=>`<option value="${b.id}" ${t.assigneeBranchId==b.id?'selected':''}>${esc(b.name)}</option>`).join("")}</select></div>
+  <div><label>Hoặc đoàn viên</label><select name="assigneeMemberId"><option value="">—</option>${DB.members.map(m=>`<option value="${m.id}" ${t.assigneeMemberId==m.id?'selected':''}>${esc(m.name)}</option>`).join("")}</select></div>
+  <div><label>Văn bản liên quan</label><select name="documentId"><option value="">—</option>${DB.documents.map(d=>`<option value="${d.id}" ${t.documentId==d.id?'selected':''}>${esc(d.title)}</option>`).join("")}</select></div></div>
+  <label>Mô tả</label><textarea name="description" rows="3">${esc(t.description||"")}</textarea>
+  <div style="margin-top:10px"><button class="btn primary" type="submit">Lưu nhiệm vụ</button> <button class="btn" type="button" onclick="editing.task=undefined;render()">Hủy</button></div></form>`; }
+function editTask(id){ editing.task={...DB.tasks.find(t=>t.id==id)}; render(); }
+async function saveTask(e,id){ e.preventDefault(); const f=new FormData(e.target);
+  const num=v=>v?Number(v):null;
+  const row={title:f.get("title"),dueDate:f.get("dueDate"),status:f.get("status"),description:f.get("description"),assigneeBranchId:num(f.get("assigneeBranchId")),assigneeMemberId:num(f.get("assigneeMemberId")),documentId:num(f.get("documentId"))};
+  if(id)row.id=id; await upsert("tasks",row); editing.task=undefined; render(); return false; }
+async function setTaskStatus(id,st){ const t={...DB.tasks.find(x=>x.id==id),status:st}; await upsert("tasks",t); render(); }
+async function delTask(id){ if(!confirm("Xóa nhiệm vụ này?")) return; await delRow("tasks",id); render(); }
+
+/* ---------- Đánh giá xếp loại ---------- */
+function viewEvals(){
+  let h=`<h2>Đánh giá xếp loại</h2>${role==="admin"?`<div class="toolbar"><button class="btn primary" onclick="editing.eval={};render()">+ Thêm xếp loại</button></div>`:""}`;
+  if(editing.eval!==undefined&&role==="admin") h+=evalForm(editing.eval);
+  h+=`<table><tr><th>Đoàn viên</th><th>Chi đoàn</th><th>Năm học</th><th>Xếp loại</th><th>Khen thưởng</th><th>Ghi chú</th><th></th></tr>`+
+  DB.evaluations.map(ev=>{ const m=DB.members.find(x=>x.id==ev.memberId)||{};
+    return `<tr><td>${esc(m.name||"—")}${m.note&&isSample(m)?' <span class="tag sample">mẫu</span>':''}</td><td>${esc(branchName(m.branchId))}</td><td>${esc(ev.year)}</td>
+    <td><span class="tag ${ev.grade==='xuat_sac'?'ok':ev.grade==='kha'?'warn':'bad'}">${GRADE[ev.grade]||ev.grade}</span></td><td>${esc(ev.reward||"")}</td><td>${esc(ev.note||"")}</td>
+    <td>${role==="admin"?`<button class="btn small" onclick="editEval(${ev.id})">Sửa</button> <button class="btn small danger" onclick="delEval(${ev.id})">Xóa</button>`:""}</td></tr>`;}).join("")+`</table>`;
+  setMain(h);
+}
+function evalForm(ev){ return `<form class="box" onsubmit="return saveEval(event,${ev.id||0})"><b>${ev.id?"Sửa xếp loại":"Thêm xếp loại"}</b>
+  <div class="row"><div><label>Đoàn viên</label><select name="memberId">${DB.members.map(m=>`<option value="${m.id}" ${ev.memberId==m.id?'selected':''}>${esc(m.name)}</option>`).join("")}</select></div>
+  <div><label>Năm học</label><input name="year" value="${esc(ev.year||"2025–2026")}"></div>
+  <div><label>Xếp loại</label><select name="grade">${Object.entries(GRADE).map(([k,v])=>`<option value="${k}" ${ev.grade==k?'selected':''}>${v}</option>`).join("")}</select></div></div>
+  <div class="row"><div><label>Khen thưởng</label><input name="reward" value="${esc(ev.reward||"")}"></div>
+  <div><label>Ghi chú</label><input name="note" value="${esc(ev.note||"")}"></div></div>
+  <div style="margin-top:10px"><button class="btn primary" type="submit">Lưu</button> <button class="btn" type="button" onclick="editing.eval=undefined;render()">Hủy</button></div></form>`; }
+function editEval(id){ editing.eval={...DB.evaluations.find(e=>e.id==id)}; render(); }
+async function saveEval(e,id){ e.preventDefault(); const f=new FormData(e.target);
+  const row={memberId:Number(f.get("memberId")),year:f.get("year"),grade:f.get("grade"),reward:f.get("reward"),note:f.get("note")};
+  if(id)row.id=id; await upsert("evaluations",row); editing.eval=undefined; render(); return false; }
+async function delEval(id){ if(!confirm("Xóa bản xếp loại này?")) return; await delRow("evaluations",id); render(); }
+
+/* ---------- Báo cáo ---------- */
+function barChart(items,color){ // items: [label,value]
+  const max=Math.max(1,...items.map(i=>i[1])); const W=520,H=24*items.length+10;
+  return `<svg class="chart" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`+items.map((it,i)=>{
+    const w=Math.round((it[1]/max)*300);
+    return `<text x="0" y="${i*24+16}" font-size="12">${esc(it[0])}</text><rect x="170" y="${i*24+4}" width="${w}" height="15" fill="${color||'#2f7fd0'}" rx="3"/><text x="${176+w}" y="${i*24+16}" font-size="12">${it[1]}</text>`;}).join("")+`</svg>`;
+}
+function pieChart(items){ // items: [label,value,color]
+  const total=items.reduce((s,i)=>s+i[1],0)||1; let a=-Math.PI/2; const cx=80,cy=80,r=68;
+  const paths=items.filter(i=>i[1]>0).map(it=>{ const frac=it[1]/total, a2=a+frac*2*Math.PI;
+    const x1=cx+r*Math.cos(a),y1=cy+r*Math.sin(a),x2=cx+r*Math.cos(a2),y2=cy+r*Math.sin(a2);
+    const large=frac>0.5?1:0; a=a2;
+    return frac>=0.999?`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${it[2]}"/>`:`<path d="M${cx},${cy} L${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 ${large} 1 ${x2.toFixed(1)},${y2.toFixed(1)} Z" fill="${it[2]}"/>`;}).join("");
+  return `<svg class="chart" width="360" height="160" viewBox="0 0 360 160">${paths}`+
+    items.map((it,i)=>`<rect x="170" y="${14+i*20}" width="11" height="11" fill="${it[2]}"/><text x="187" y="${24+i*20}" font-size="12">${esc(it[0])}: ${it[1]} (${Math.round(it[1]/total*100)}%)</text>`).join("")+`</svg>`;
+}
+function viewReport(){
+  const total=DB.members.length, real=DB.members.filter(m=>!isSample(m)).length, sample=total-real;
+  const byBranch=DB.branches.map(b=>[b.name,DB.members.filter(m=>m.branchId==b.id).length]);
+  const byStatus=Object.entries(MSTATUS).map(([k,v])=>[v,DB.members.filter(m=>m.status===k).length]);
+  const grades=Object.entries(GRADE).map(([k,v])=>[v,DB.evaluations.filter(e=>e.grade===k).length]);
+  const evTotal=DB.evaluations.length, xs=DB.evaluations.filter(e=>e.grade==="xuat_sac").length;
+  const att=DB.attendance, pres=att.filter(a=>a.status==="present").length, exc=att.filter(a=>a.status==="excused").length, unx=att.filter(a=>a.status==="unexcused").length;
+  const depByDoc=DB.documents.map(d=>{ const dep=DB.deployments.filter(x=>x.documentId==d.id); return [d.title,dep.length,dep.filter(x=>x.readAt).length]; });
+  const depTotal=DB.deployments.length, readTotal=DB.deployments.filter(d=>d.readAt).length;
+  const tDone=DB.tasks.filter(t=>t.status==="done").length, tDoing=DB.tasks.filter(t=>t.status==="doing").length, tTodo=DB.tasks.filter(t=>t.status==="todo").length;
+  const overdue=DB.tasks.filter(t=>t.status!=="done"&&t.dueDate<todayStr());
+  const pct=(a,b)=>b?Math.round(a/b*100):0;
+  const emptyBranches=DB.branches.filter(b=>!DB.members.some(m=>m.branchId==b.id)).map(b=>b.name);
+  const unreadDocs=depByDoc.filter(d=>d[1]>0&&d[2]===0);
+  const taskKetNap=DB.tasks.find(t=>/Kết nạp 25/.test(t.title)), taskGioiThieu=DB.tasks.find(t=>/Giới thiệu 01/.test(t.title));
+  let h=`<h2>Báo cáo tổng hợp</h2>
+  <div class="comment"><b>Nền dữ liệu:</b> ${total} hồ sơ đoàn viên, trong đó <b>${real} hồ sơ thật</b> và <b>${sample} hồ sơ mẫu minh họa</b> (ghi chú “Hồ sơ mẫu minh họa”). Các tỉ lệ dưới đây tính trên toàn bộ dữ liệu hiện có; khi thay dữ liệu mẫu bằng danh sách thật, báo cáo tự cập nhật. Không dùng số liệu mẫu làm kết quả chính thức của Chi đoàn.</div>
+  <h3>1. Đoàn viên theo chi đoàn và trạng thái</h3>
+  <table><tr><th>Chi đoàn</th><th>Số đoàn viên</th><th>Tỉ lệ</th></tr>${byBranch.map(b=>`<tr><td>${esc(b[0])}</td><td>${b[1]}</td><td>${pct(b[1],total)}%</td></tr>`).join("")}<tr class="total"><td>Tổng cộng</td><td>${total}</td><td>100%</td></tr></table>
+  ${barChart(byBranch)}
+  ${pieChart([[MSTATUS.active,byStatus[0][1],"#2f7fd0"],[MSTATUS.exempt,byStatus[1][1],"#f0a13c"],[MSTATUS.transferred,byStatus[2][1],"#c62828"]])}
+  <div class="comment"><b>Nhận xét – đánh giá:</b> Đoàn viên đang sinh hoạt chiếm ${pct(byStatus[0][1],total)}% (${byStatus[0][1]}/${total}); miễn sinh hoạt ${byStatus[1][1]}, chuyển sinh hoạt ${byStatus[2][1]}.${emptyBranches.length?` ${emptyBranches.join(", ")} chưa có đoàn viên nào trong hệ thống — đây là khoảng trống dữ liệu cần bổ sung trước khi báo cáo chính thức.`:" Các chi đoàn đều đã có đoàn viên trong hệ thống."} Hồ sơ thật mới có ${real}/${total} (${pct(real,total)}%), phần còn lại là mẫu minh họa nên chưa phản ánh đúng quân số Chi đoàn giáo viên.
+  <br><b>Đề xuất:</b> nhập danh sách thật của Chi đoàn giáo viên và 3 chi đoàn khối 10 (kèm ngày sinh, ngày vào Đoàn, chức vụ BCH); rà soát ${byStatus[1][1]+byStatus[2][1]} trường hợp miễn/chuyển sinh hoạt để cập nhật đúng Điều lệ.</div>
+  <h3>2. Đánh giá xếp loại</h3>
+  <table><tr><th>Xếp loại</th><th>Số lượng</th><th>Tỉ lệ</th></tr>${grades.map(g=>`<tr><td>${g[0]}</td><td>${g[1]}</td><td>${pct(g[1],evTotal)}%</td></tr>`).join("")}<tr class="total"><td>Tổng cộng</td><td>${evTotal}</td><td>100%</td></tr></table>
+  ${barChart(grades,"#1e8a4c")}
+  <div class="comment"><b>Nhận xét – đánh giá:</b> Xuất sắc ${xs}/${evTotal} (${pct(xs,evTotal)}%), Khá ${grades[1][1]}, Trung bình ${grades[2][1]}. Đối chiếu chỉ tiêu 13 Nghị quyết Đại hội Đoàn XIII (50% đoàn viên hoàn thành xuất sắc nhiệm vụ): hiện đạt ${pct(xs,evTotal)}% trên nền ${evTotal} bản xếp loại — ${pct(xs,evTotal)>=50?"đã chạm ngưỡng chỉ tiêu trên dữ liệu hiện có, nhưng phần lớn là dữ liệu mẫu nên chưa kết luận chính thức.":"còn dưới ngưỡng 50%, cần bồi dưỡng thêm đoàn viên Khá lên Xuất sắc."} Mới ${evTotal}/${total} đoàn viên có xếp loại (${pct(evTotal,total)}%).
+  <br><b>Đề xuất:</b> xếp loại đủ 100% đoàn viên cuối năm học; gắn tiêu chí Xuất sắc với nhiệm vụ cụ thể (công trình thanh niên, giới thiệu đoàn viên ưu tú) để tỉ lệ có căn cứ thật.</div>
+  <h3>3. Điểm danh sinh hoạt</h3>
+  <table><tr><th>Trạng thái</th><th>Lượt</th><th>Tỉ lệ</th></tr><tr><td>Có mặt</td><td>${pres}</td><td>${pct(pres,att.length)}%</td></tr><tr><td>Vắng có phép</td><td>${exc}</td><td>${pct(exc,att.length)}%</td></tr><tr><td>Vắng không phép</td><td>${unx}</td><td>${pct(unx,att.length)}%</td></tr><tr class="total"><td>Tổng cộng</td><td>${att.length}</td><td>100%</td></tr></table>
+  ${barChart([["Có mặt",pres],["Vắng có phép",exc],["Vắng không phép",unx]],"#7a4fb3")}
+  <div class="comment"><b>Nhận xét – đánh giá:</b> Tỉ lệ có mặt ${pct(pres,att.length)}% (${pres}/${att.length} lượt) qua ${DB.meetings.length} buổi sinh hoạt đã ghi. Vắng không phép ${unx} lượt (${pct(unx,att.length)}%) là điểm cần chấn chỉnh theo Điều 4 Điều lệ (không sinh hoạt 3 tháng trong năm không lý do chính đáng sẽ bị xem xét xóa tên).
+  <br><b>Đề xuất:</b> điểm danh đủ mọi buổi trên phần mềm; nhắc nhở riêng các trường hợp vắng không phép; gắn tỉ lệ chuyên cần vào xét xếp loại.</div>
+  <h3>4. Triển khai văn bản và xác nhận đã đọc</h3>
+  <table><tr><th>Văn bản</th><th>Lượt triển khai</th><th>Đã đọc</th><th>Tỉ lệ đọc</th></tr>${depByDoc.map(d=>`<tr><td>${esc(d[0])}</td><td>${d[1]}</td><td>${d[2]}</td><td>${pct(d[2],d[1])}%</td></tr>`).join("")}<tr class="total"><td>Tổng cộng</td><td>${depTotal}</td><td>${readTotal}</td><td>${pct(readTotal,depTotal)}%</td></tr></table>
+  ${barChart(depByDoc.map(d=>[d[0].slice(0,26)+"…",d[1]]))}
+  <div class="comment"><b>Nhận xét – đánh giá:</b> Đã triển khai ${depTotal} lượt cho ${DB.documents.length} văn bản thật; xác nhận đã đọc ${readTotal}/${depTotal} (${pct(readTotal,depTotal)}%).${unreadDocs.length?` ${unreadDocs.length} văn bản chưa có lượt đọc nào (${unreadDocs.map(d=>esc(d[0])).join("; ")}) — công tác quán triệt Nghị quyết XIII (chỉ tiêu 1: 100% cán bộ, đoàn viên học tập quán triệt) chưa có bằng chứng trên hệ thống.`:""} Chi đoàn 10C chưa có lượt triển khai nào vì mới lập trong hệ thống.
+  <br><b>Đề xuất:</b> triển khai bổ sung cho Chi đoàn 10C; đôn đốc đoàn viên xác nhận đã đọc, ưu tiên Điều lệ và Nghị quyết XIII; dùng tỉ lệ đọc làm căn cứ kiểm chứng quán triệt trong báo cáo cấp trên.</div>
+  <h3>5. Nhiệm vụ</h3>
+  <table><tr><th>Trạng thái</th><th>Số lượng</th></tr><tr><td>Đã xong</td><td>${tDone}</td></tr><tr><td>Đang làm</td><td>${tDoing}</td></tr><tr><td>Chưa làm</td><td>${tTodo}</td></tr><tr class="total"><td>Tổng cộng</td><td>${DB.tasks.length}</td></tr></table>
+  ${barChart([["Đã xong",tDone],["Đang làm",tDoing],["Chưa làm",tTodo]],"#b26a00")}
+  <div class="comment"><b>Nhận xét – đánh giá:</b> Hoàn thành ${tDone}/${DB.tasks.length} nhiệm vụ (${pct(tDone,DB.tasks.length)}%).${overdue.length?` Có ${overdue.length} nhiệm vụ quá hạn: ${overdue.map(t=>esc(t.title)+" (hạn "+fmtDate(t.dueDate)+")").join("; ")}.`:" Không có nhiệm vụ quá hạn."}
+  <br><b>Đề xuất:</b> xử lý ngay nhiệm vụ quá hạn hoặc gia hạn có lý do; các hạn “đề xuất — Bí thư chỉnh lại” cần Bí thư chốt lại theo kế hoạch Đoàn trường.</div>
+  <h3>Kết luận — đối chiếu chỉ tiêu</h3>
+  <table><tr><th>Chỉ tiêu</th><th>Kết quả hiện tại</th><th>Đánh giá</th></tr>
+  <tr><td>Nghị quyết Chi đoàn 2026–2027: kết nạp 25 đoàn viên học sinh mới</td><td>${taskKetNap?("Nhiệm vụ: "+TSTATUS[taskKetNap.status]+", hạn "+fmtDate(taskKetNap.dueDate)):"Chưa có nhiệm vụ theo dõi"}</td><td>Chưa hoàn thành; thực hiện quy trình 4 bước Hướng dẫn 20-HD/TWĐTN-BTC, xét từng người</td></tr>
+  <tr><td>Nghị quyết Chi đoàn 2026–2027: giới thiệu 01 đoàn viên ưu tú cho Đảng</td><td>${taskGioiThieu?("Nhiệm vụ: "+TSTATUS[taskGioiThieu.status]+", hạn "+fmtDate(taskGioiThieu.dueDate)):"Chưa có nhiệm vụ theo dõi"}</td><td>Chưa hoàn thành; cần bồi dưỡng, theo dõi và hoàn thiện hồ sơ trong năm học</td></tr>
+  <tr><td>Chỉ tiêu 11 Nghị quyết XIII: 100% thông tin đoàn viên được số hóa</td><td>${real}/${total} hồ sơ thật (${pct(real,total)}%); phần mềm đã vận hành</td><td>Đang thực hiện — hạ tầng số hóa đã có, còn thiếu dữ liệu thật của 8 đồng chí Chi đoàn giáo viên và 3 chi đoàn khối 10</td></tr>
+  <tr><td>Chỉ tiêu 13 Nghị quyết XIII: 50% đoàn viên hoàn thành xuất sắc nhiệm vụ</td><td>${xs}/${evTotal} (${pct(xs,evTotal)}%) trên nền xếp loại hiện có</td><td>${pct(xs,evTotal)>=50?"Chạm ngưỡng trên dữ liệu mẫu; cần số liệu thật để kết luận":"Chưa đạt ngưỡng 50%"}</td></tr></table>
+  <div class="comment"><b>Việc ưu tiên:</b> (1) thay toàn bộ dữ liệu mẫu bằng danh sách thật (Chi đoàn giáo viên còn thiếu thông tin 8 đồng chí; bổ sung Bí thư, lịch sinh hoạt và đoàn viên 10A/10B/10C); (2) đôn đốc xác nhận đã đọc Điều lệ + Nghị quyết XIII và triển khai cho Chi đoàn 10C; (3) bám hai chỉ tiêu cứng của Chi đoàn — kết nạp 25 đoàn viên mới và giới thiệu 01 đoàn viên ưu tú — theo hạn đã giao trong mục Nhiệm vụ.</div>`;
+  setMain(h);
+}
+
+/* ---------- Khởi động ---------- */
+(async function init(){
+  await loadData();
+  if(!DB.members.some(m=>m.id==meId)) meId=(DB.members[0]||{}).id||1;
+  render();
+})();
+</script>
+</body>
+</html>
