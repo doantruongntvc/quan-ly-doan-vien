@@ -211,7 +211,40 @@ async function loadData(){
     }catch(e){ MODE="seed-fallback"; }
   } else MODE = "local";
   const saved = localStorage.getItem(LS_KEY);
-  DB = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(SEED));
+  if(saved){
+    try{
+      const local = JSON.parse(saved);
+      DB = mergeSeed(local);
+    }catch(e){ DB = JSON.parse(JSON.stringify(SEED)); }
+  } else DB = JSON.parse(JSON.stringify(SEED));
+  persistLocal();
+}
+function mergeSeed(local){
+  const seed = JSON.parse(JSON.stringify(SEED));
+  const byId = (arr) => { const m = {}; (arr||[]).forEach(x => m[x.id] = x); return m; };
+  const mergeTable = (seedArr, localArr, keepLocalFields) => {
+    const localById = byId(localArr);
+    const out = (seedArr||[]).map(s => {
+      const l = localById[s.id];
+      if(!l) return s;
+      const merged = Object.assign({}, l, s);
+      (keepLocalFields||[]).forEach(f => { if(l[f] !== undefined && l[f] !== null && l[f] !== "") merged[f] = l[f]; });
+      return merged;
+    });
+    const seedIds = byId(seedArr);
+    (localArr||[]).forEach(l => { if(!seedIds[l.id]) out.push(l); });
+    return out;
+  };
+  return {
+    branches: mergeTable(seed.branches, local.branches, []),
+    members: mergeTable(seed.members, local.members, []),
+    documents: mergeTable(seed.documents, local.documents, []),
+    deployments: mergeTable(seed.deployments, local.deployments, ["readAt"]),
+    tasks: mergeTable(seed.tasks, local.tasks, ["status"]),
+    meetings: mergeTable(seed.meetings, local.meetings, []),
+    attendance: mergeTable(seed.attendance, local.attendance, ["status"]),
+    evaluations: mergeTable(seed.evaluations, local.evaluations, ["grade","reward","note"])
+  };
 }
 function persistLocal(){ if(MODE!=="api") localStorage.setItem(LS_KEY, JSON.stringify(DB)); }
 function showBanner(){
