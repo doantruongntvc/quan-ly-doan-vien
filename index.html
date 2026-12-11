@@ -161,17 +161,25 @@ function mergeSeed(local){
     (localArr||[]).forEach(l => { if(!seedIds[l.id]) out.push(l); });
     return out;
   };
+  const isSampleNote = m => /mẫu minh họa/i.test((m&&m.note)||"");
+  const cleanLocal = JSON.parse(JSON.stringify(local||{}));
+  const droppedIds = new Set((cleanLocal.members||[]).filter(isSampleNote).map(m=>m.id));
+  cleanLocal.members = (cleanLocal.members||[]).filter(m=>!droppedIds.has(m.id));
+  ["deployments","attendance","evaluations","fees"].forEach(t=>{ cleanLocal[t]=(cleanLocal[t]||[]).filter(r=>!droppedIds.has(r.memberId)); });
+  cleanLocal.tasks = (cleanLocal.tasks||[]).filter(t=>!/12A|Họp Ban Chấp hành/.test(t.title||""));
+  const meetIds = new Set((cleanLocal.attendance||[]).map(a=>a.meetingId));
+  cleanLocal.meetings = (cleanLocal.meetings||[]).filter(mt=>meetIds.has(mt.id) || (seed.meetings||[]).some(s=>s.id===mt.id));
   return {
-    branches: mergeTable(seed.branches, local.branches, []),
-    members: mergeTable(seed.members, local.members, []),
-    documents: mergeTable(seed.documents, local.documents, []),
-    deployments: mergeTable(seed.deployments, local.deployments, ["readAt"]),
-    tasks: mergeTable(seed.tasks, local.tasks, ["status"]),
-    meetings: mergeTable(seed.meetings, local.meetings, []),
-    attendance: mergeTable(seed.attendance, local.attendance, ["status"]),
-    evaluations: mergeTable(seed.evaluations, local.evaluations, ["grade","reward","note"]),
-    fees: mergeTable(seed.fees||[], local.fees||[], ["amountPaid","paidDate","amountDue","note"]),
-    settings: Object.assign({}, seed.settings||{}, local.settings||{})
+    branches: mergeTable(seed.branches, cleanLocal.branches, []),
+    members: mergeTable(seed.members, cleanLocal.members, []),
+    documents: mergeTable(seed.documents, cleanLocal.documents, []),
+    deployments: mergeTable(seed.deployments, cleanLocal.deployments, ["readAt"]),
+    tasks: mergeTable(seed.tasks, cleanLocal.tasks, ["status"]),
+    meetings: mergeTable(seed.meetings, cleanLocal.meetings, []),
+    attendance: mergeTable(seed.attendance, cleanLocal.attendance, ["status"]),
+    evaluations: mergeTable(seed.evaluations, cleanLocal.evaluations, ["grade","reward","note"]),
+    fees: mergeTable(seed.fees||[], cleanLocal.fees||[], ["amountPaid","paidDate","amountDue","note"]),
+    settings: Object.assign({}, seed.settings||{}, cleanLocal.settings||{})
   };
 }
 function persistLocal(){ if(MODE!=="api") localStorage.setItem(LS_KEY, JSON.stringify(DB)); }
