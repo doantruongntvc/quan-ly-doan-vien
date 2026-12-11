@@ -559,7 +559,1061 @@
  "meetings": [],
  "attendance": [],
  "evaluations": [],
- "fees": [],
+ "fees": [
+  {
+   "id": 1,
+   "memberId": 1,
+   "period": "2026-09",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 2,
+   "memberId": 2,
+   "period": "2026-09",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 3,
+   "memberId": 3,
+   "period": "2026-09",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 4,
+   "memberId": 4,
+   "period": "2026-09",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 5,
+   "memberId": 5,
+   "period": "2026-09",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 6,
+   "memberId": 6,
+   "period": "2026-09",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 7,
+   "memberId": 19,
+   "period": "2026-09",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 8,
+   "memberId": 20,
+   "period": "2026-09",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 9,
+   "memberId": 21,
+   "period": "2026-09",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 10,
+   "memberId": 1,
+   "period": "2026-10",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 11,
+   "memberId": 2,
+   "period": "2026-10",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 12,
+   "memberId": 3,
+   "period": "2026-10",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 13,
+   "memberId": 4,
+   "period": "2026-10",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 14,
+   "memberId": 5,
+   "period": "2026-10",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 15,
+   "memberId": 6,
+   "period": "2026-10",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 16,
+   "memberId": 19,
+   "period": "2026-10",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 17,
+   "memberId": 20,
+   "period": "2026-10",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 18,
+   "memberId": 21,
+   "period": "2026-10",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 19,
+   "memberId": 1,
+   "period": "2026-11",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 20,
+   "memberId": 2,
+   "period": "2026-11",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 21,
+   "memberId": 3,
+   "period": "2026-11",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 22,
+   "memberId": 4,
+   "period": "2026-11",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 23,
+   "memberId": 5,
+   "period": "2026-11",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 24,
+   "memberId": 6,
+   "period": "2026-11",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 25,
+   "memberId": 19,
+   "period": "2026-11",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 26,
+   "memberId": 20,
+   "period": "2026-11",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 27,
+   "memberId": 21,
+   "period": "2026-11",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 28,
+   "memberId": 1,
+   "period": "2026-12",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 29,
+   "memberId": 2,
+   "period": "2026-12",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 30,
+   "memberId": 3,
+   "period": "2026-12",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 31,
+   "memberId": 4,
+   "period": "2026-12",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 32,
+   "memberId": 5,
+   "period": "2026-12",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 33,
+   "memberId": 6,
+   "period": "2026-12",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 34,
+   "memberId": 19,
+   "period": "2026-12",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 35,
+   "memberId": 20,
+   "period": "2026-12",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 36,
+   "memberId": 21,
+   "period": "2026-12",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 37,
+   "memberId": 1,
+   "period": "2027-01",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 38,
+   "memberId": 2,
+   "period": "2027-01",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 39,
+   "memberId": 3,
+   "period": "2027-01",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 40,
+   "memberId": 4,
+   "period": "2027-01",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 41,
+   "memberId": 5,
+   "period": "2027-01",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 42,
+   "memberId": 6,
+   "period": "2027-01",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 43,
+   "memberId": 19,
+   "period": "2027-01",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 44,
+   "memberId": 20,
+   "period": "2027-01",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 45,
+   "memberId": 21,
+   "period": "2027-01",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 46,
+   "memberId": 1,
+   "period": "2027-02",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 47,
+   "memberId": 2,
+   "period": "2027-02",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 48,
+   "memberId": 3,
+   "period": "2027-02",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 49,
+   "memberId": 4,
+   "period": "2027-02",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 50,
+   "memberId": 5,
+   "period": "2027-02",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 51,
+   "memberId": 6,
+   "period": "2027-02",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 52,
+   "memberId": 19,
+   "period": "2027-02",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 53,
+   "memberId": 20,
+   "period": "2027-02",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 54,
+   "memberId": 21,
+   "period": "2027-02",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 55,
+   "memberId": 1,
+   "period": "2027-03",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 56,
+   "memberId": 2,
+   "period": "2027-03",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 57,
+   "memberId": 3,
+   "period": "2027-03",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 58,
+   "memberId": 4,
+   "period": "2027-03",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 59,
+   "memberId": 5,
+   "period": "2027-03",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 60,
+   "memberId": 6,
+   "period": "2027-03",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 61,
+   "memberId": 19,
+   "period": "2027-03",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 62,
+   "memberId": 20,
+   "period": "2027-03",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 63,
+   "memberId": 21,
+   "period": "2027-03",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 64,
+   "memberId": 1,
+   "period": "2027-04",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 65,
+   "memberId": 2,
+   "period": "2027-04",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 66,
+   "memberId": 3,
+   "period": "2027-04",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 67,
+   "memberId": 4,
+   "period": "2027-04",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 68,
+   "memberId": 5,
+   "period": "2027-04",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 69,
+   "memberId": 6,
+   "period": "2027-04",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 70,
+   "memberId": 19,
+   "period": "2027-04",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 71,
+   "memberId": 20,
+   "period": "2027-04",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 72,
+   "memberId": 21,
+   "period": "2027-04",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 73,
+   "memberId": 1,
+   "period": "2027-05",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 74,
+   "memberId": 2,
+   "period": "2027-05",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 75,
+   "memberId": 3,
+   "period": "2027-05",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 76,
+   "memberId": 4,
+   "period": "2027-05",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 77,
+   "memberId": 5,
+   "period": "2027-05",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 78,
+   "memberId": 6,
+   "period": "2027-05",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 79,
+   "memberId": 19,
+   "period": "2027-05",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 80,
+   "memberId": 20,
+   "period": "2027-05",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 81,
+   "memberId": 21,
+   "period": "2027-05",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 82,
+   "memberId": 1,
+   "period": "2027-06",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 83,
+   "memberId": 2,
+   "period": "2027-06",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 84,
+   "memberId": 3,
+   "period": "2027-06",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 85,
+   "memberId": 4,
+   "period": "2027-06",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 86,
+   "memberId": 5,
+   "period": "2027-06",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 87,
+   "memberId": 6,
+   "period": "2027-06",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 88,
+   "memberId": 19,
+   "period": "2027-06",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 89,
+   "memberId": 20,
+   "period": "2027-06",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 90,
+   "memberId": 21,
+   "period": "2027-06",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 91,
+   "memberId": 1,
+   "period": "2027-07",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 92,
+   "memberId": 2,
+   "period": "2027-07",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 93,
+   "memberId": 3,
+   "period": "2027-07",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 94,
+   "memberId": 4,
+   "period": "2027-07",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 95,
+   "memberId": 5,
+   "period": "2027-07",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 96,
+   "memberId": 6,
+   "period": "2027-07",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 97,
+   "memberId": 19,
+   "period": "2027-07",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 98,
+   "memberId": 20,
+   "period": "2027-07",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 99,
+   "memberId": 21,
+   "period": "2027-07",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 100,
+   "memberId": 1,
+   "period": "2027-08",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 101,
+   "memberId": 2,
+   "period": "2027-08",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 102,
+   "memberId": 3,
+   "period": "2027-08",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 103,
+   "memberId": 4,
+   "period": "2027-08",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 104,
+   "memberId": 5,
+   "period": "2027-08",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 105,
+   "memberId": 6,
+   "period": "2027-08",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 106,
+   "memberId": 19,
+   "period": "2027-08",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 107,
+   "memberId": 20,
+   "period": "2027-08",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 108,
+   "memberId": 21,
+   "period": "2027-08",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 109,
+   "memberId": 1,
+   "period": "2027-09",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 110,
+   "memberId": 2,
+   "period": "2027-09",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 111,
+   "memberId": 3,
+   "period": "2027-09",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 112,
+   "memberId": 4,
+   "period": "2027-09",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 113,
+   "memberId": 5,
+   "period": "2027-09",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 114,
+   "memberId": 6,
+   "period": "2027-09",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 115,
+   "memberId": 19,
+   "period": "2027-09",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 116,
+   "memberId": 20,
+   "period": "2027-09",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  },
+  {
+   "id": 117,
+   "memberId": 21,
+   "period": "2027-09",
+   "amountDue": 5000,
+   "amountPaid": 0,
+   "paidDate": null,
+   "note": ""
+  }
+ ],
  "settings": {
   "feeDefault": 5000
  }
