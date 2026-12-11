@@ -114,6 +114,8 @@ const memberName = id => (DB.members.find(m=>m.id==id)||{}).name || "—";
 const docTitle = id => (DB.documents.find(d=>d.id==id)||{}).title || "—";
 const isSample = m => /mẫu minh họa/i.test(m.note||"");
 const fmtDate = d => { if(!d) return "—"; const p=String(d).slice(0,10).split("-"); return p.length===3 ? p[2]+"/"+p[1]+"/"+p[0] : d; };
+const vnDate = d => { if(!d) return ""; const p=String(d).slice(0,10).split("-"); return p.length===3 ? p[2]+"/"+p[1]+"/"+p[0] : d; };
+const parseVnDate = s => { s=String(s||"").trim(); if(!s) return null; const m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); if(m) return m[3]+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0"); const m2=s.match(/^(\d{4})-(\d{2})-(\d{2})$/); return m2?s:null; };
 const todayStr = () => new Date().toISOString().slice(0,10);
 function norm(s){ // bỏ dấu, giữ map vị trí
   s = String(s||""); let out="", map=[];
@@ -291,8 +293,8 @@ function memberForm(m){
   <div class="row"><div><label>Họ và tên *</label><input name="name" required value="${esc(m.name||"")}"></div>
   <div><label>Chi đoàn *</label><select name="branchId">${DB.branches.map(b=>`<option value="${b.id}" ${m.branchId==b.id?'selected':''}>${esc(b.name)}</option>`).join("")}</select></div>
   <div><label>Chức vụ</label><input name="position" value="${esc(m.position||"Đoàn viên")}"></div></div>
-  <div class="row"><div><label>Ngày sinh</label><input type="date" name="birthDate" value="${esc(m.birthDate||"")}"></div>
-  <div><label>Ngày vào Đoàn</label><input type="date" name="joinDate" value="${esc(m.joinDate||"")}"></div>
+  <div class="row"><div><label>Ngày sinh</label><input type="text" inputmode="numeric" placeholder="ngày/tháng/năm" name="birthDate" value="${vnDate(m.birthDate)}"></div>
+  <div><label>Ngày vào Đoàn</label><input type="text" inputmode="numeric" placeholder="ngày/tháng/năm" name="joinDate" value="${vnDate(m.joinDate)}"></div>
   <div><label>Trạng thái</label><select name="status">${Object.entries(MSTATUS).map(([k,v])=>`<option value="${k}" ${m.status==k?'selected':''}>${v}</option>`).join("")}</select></div>
   <div><label>Số điện thoại</label><input name="phone" value="${esc(m.phone||"")}"></div></div>
   <label>Ghi chú</label><input name="note" value="${esc(m.note||"")}">
@@ -300,7 +302,7 @@ function memberForm(m){
 }
 function editMember(id){ editing.member={...DB.members.find(m=>m.id==id)}; render(); window.scrollTo(0,0); }
 async function saveMember(e,id){ e.preventDefault(); const f=new FormData(e.target);
-  const row={name:f.get("name"),branchId:Number(f.get("branchId")),position:f.get("position"),birthDate:f.get("birthDate")||null,joinDate:f.get("joinDate")||null,status:f.get("status"),phone:f.get("phone"),note:f.get("note")};
+  const row={name:f.get("name"),branchId:Number(f.get("branchId")),position:f.get("position"),birthDate:parseVnDate(f.get("birthDate")),joinDate:parseVnDate(f.get("joinDate")),status:f.get("status"),phone:f.get("phone"),note:f.get("note")};
   if(id) row.id=id; await upsert("members",row); editing.member=undefined; render(); return false; }
 async function delMember(id){ if(!confirm("Xóa hồ sơ đoàn viên "+memberName(id)+"?")) return; await delRow("members",id); render(); }
 
@@ -332,7 +334,7 @@ function viewMeetings(){
   if(editing.meeting!==undefined&&role==="admin") h+=`<form class="box" onsubmit="return saveMeeting(event)"><b>Tạo buổi sinh hoạt</b>
    <div class="row"><div><label>Tiêu đề *</label><input name="title" required></div>
    <div><label>Chi đoàn</label><select name="branchId">${DB.branches.map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join("")}</select></div>
-   <div><label>Ngày</label><input type="date" name="date" value="${todayStr()}"></div>
+   <div><label>Ngày</label><input type="text" inputmode="numeric" placeholder="ngày/tháng/năm" name="date" value="${vnDate(todayStr())}"></div>
    <div><label>Địa điểm</label><input name="location"></div></div>
    <div style="margin-top:10px"><button class="btn primary" type="submit">Tạo buổi</button> <button class="btn" type="button" onclick="editing.meeting=undefined;render()">Hủy</button></div></form>`;
   [...DB.meetings].sort((a,b)=>b.date<a.date?-1:1).forEach(mt=>{
@@ -347,7 +349,7 @@ function viewMeetings(){
   setMain(h);
 }
 async function saveMeeting(e){ e.preventDefault(); const f=new FormData(e.target);
-  await upsert("meetings",{title:f.get("title"),branchId:Number(f.get("branchId")),date:f.get("date"),location:f.get("location")});
+  await upsert("meetings",{title:f.get("title"),branchId:Number(f.get("branchId")),date:parseVnDate(f.get("date"))||f.get("date"),location:f.get("location")});
   editing.meeting=undefined; render(); return false; }
 async function delMeeting(id){ if(!confirm("Xóa buổi sinh hoạt này?")) return; await delRow("meetings",id); render(); }
 
@@ -382,11 +384,11 @@ function docForm(d){ return `<form class="box" onsubmit="return saveDoc(event,${
   <div><label>Loại</label><select name="kind">${Object.entries(KIND).map(([k,v])=>`<option value="${k}" ${d.kind==k?'selected':''}>${v}</option>`).join("")}</select></div>
   <div><label>Số/ký hiệu</label><input name="code" value="${esc(d.code||"")}"></div></div>
   <div class="row"><div><label>Cơ quan ban hành</label><input name="issuer" value="${esc(d.issuer||"")}"></div>
-  <div><label>Ngày ban hành</label><input type="date" name="issuedDate" value="${esc(d.issuedDate||"")}"></div></div>
+  <div><label>Ngày ban hành</label><input type="text" inputmode="numeric" placeholder="ngày/tháng/năm" name="issuedDate" value="${vnDate(d.issuedDate)}"></div></div>
   <label>Nội dung (dán toàn văn; ghi nguồn ở cuối)</label><textarea name="content" rows="8">${esc(d.content||"")}</textarea>
   <div style="margin-top:10px"><button class="btn primary" type="submit">Lưu văn bản</button> <button class="btn" type="button" onclick="editing.doc=undefined;render()">Hủy</button></div></form>`; }
 async function saveDoc(e,id){ e.preventDefault(); const f=new FormData(e.target);
-  const row={title:f.get("title"),kind:f.get("kind"),code:f.get("code"),issuer:f.get("issuer"),issuedDate:f.get("issuedDate"),content:f.get("content")};
+  const row={title:f.get("title"),kind:f.get("kind"),code:f.get("code"),issuer:f.get("issuer"),issuedDate:parseVnDate(f.get("issuedDate"))||f.get("issuedDate"),content:f.get("content")};
   if(id)row.id=id; await upsert("documents",row); editing.doc=undefined; render(); return false; }
 function openDoc(id){ openDocId=id; searchQuery=""; searchHits=[]; searchIdx=-1; render(); window.scrollTo(0,0); }
 function closeDoc(){ openDocId=null; render(); }
@@ -494,7 +496,7 @@ function viewTasks(){
 }
 function taskForm(t){ return `<form class="box" onsubmit="return saveTask(event,${t.id||0})"><b>${t.id?"Sửa nhiệm vụ":"Thêm nhiệm vụ"}</b>
   <div class="row"><div><label>Tiêu đề *</label><input name="title" required value="${esc(t.title||"")}"></div>
-  <div><label>Hạn hoàn thành *</label><input type="date" name="dueDate" required value="${esc(t.dueDate||"")}"></div>
+  <div><label>Hạn hoàn thành *</label><input type="text" inputmode="numeric" placeholder="ngày/tháng/năm" name="dueDate" required value="${vnDate(t.dueDate)}"></div>
   <div><label>Trạng thái</label><select name="status">${Object.entries(TSTATUS).map(([k,v])=>`<option value="${k}" ${t.status==k?'selected':''}>${v}</option>`).join("")}</select></div></div>
   <div class="row"><div><label>Giao cho chi đoàn</label><select name="assigneeBranchId"><option value="">—</option>${DB.branches.map(b=>`<option value="${b.id}" ${t.assigneeBranchId==b.id?'selected':''}>${esc(b.name)}</option>`).join("")}</select></div>
   <div><label>Hoặc đoàn viên</label><select name="assigneeMemberId"><option value="">—</option>${DB.members.map(m=>`<option value="${m.id}" ${t.assigneeMemberId==m.id?'selected':''}>${esc(m.name)}</option>`).join("")}</select></div>
@@ -504,7 +506,7 @@ function taskForm(t){ return `<form class="box" onsubmit="return saveTask(event,
 function editTask(id){ editing.task={...DB.tasks.find(t=>t.id==id)}; render(); }
 async function saveTask(e,id){ e.preventDefault(); const f=new FormData(e.target);
   const num=v=>v?Number(v):null;
-  const row={title:f.get("title"),dueDate:f.get("dueDate"),status:f.get("status"),description:f.get("description"),assigneeBranchId:num(f.get("assigneeBranchId")),assigneeMemberId:num(f.get("assigneeMemberId")),documentId:num(f.get("documentId"))};
+  const row={title:f.get("title"),dueDate:parseVnDate(f.get("dueDate"))||f.get("dueDate"),status:f.get("status"),description:f.get("description"),assigneeBranchId:num(f.get("assigneeBranchId")),assigneeMemberId:num(f.get("assigneeMemberId")),documentId:num(f.get("documentId"))};
   if(id)row.id=id; await upsert("tasks",row); editing.task=undefined; render(); return false; }
 async function setTaskStatus(id,st){ const t={...DB.tasks.find(x=>x.id==id),status:st}; await upsert("tasks",t); render(); }
 async function delTask(id){ if(!confirm("Xóa nhiệm vụ này?")) return; await delRow("tasks",id); render(); }
@@ -557,21 +559,40 @@ const feePeriodLabel = p => { const a=String(p||"").split("-"); return a.length=
 function feeStatus(f){ const due=Number(f.amountDue)||0, paid=Number(f.amountPaid)||0;
   if(due>0 && paid>=due) return ["Đã nộp đủ","ok"]; if(paid>0) return ["Nộp một phần","warn"]; return ["Chưa nộp","bad"]; }
 function feeDefault(){ return (DB.settings && Number(DB.settings.feeDefault)) || 5000; }
+function periodSelects(p){ const y=Number(String(p||"").slice(0,4))||new Date().getFullYear(), m=Number(String(p||"").slice(5))||1;
+  return `<select name="periodMonth">${[1,2,3,4,5,6,7,8,9,10,11,12].map(x=>`<option value="${x}" ${x===m?'selected':''}>Tháng ${x}</option>`).join("")}</select> <select name="periodYear">${[2025,2026,2027,2028,2029,2030].map(x=>`<option value="${x}" ${x===y?'selected':''}>Năm ${x}</option>`).join("")}</select>`; }
+async function toggleFeePaid(memberId, checked){
+  DB.fees = DB.fees||[];
+  let f = DB.fees.find(x=>x.memberId==memberId && x.period===feePeriod);
+  if(!f){ f = {memberId:Number(memberId), period:feePeriod, amountDue:feeDefault(), amountPaid:0, paidDate:null, note:""}; await upsert("fees", f); f = DB.fees.find(x=>x.memberId==memberId && x.period===feePeriod); }
+  await upsert("fees", {...f, amountPaid: checked ? f.amountDue : 0, paidDate: checked ? todayStr() : null});
+  render();
+}
+async function setFeePaidAmount(memberId, val){
+  DB.fees = DB.fees||[];
+  let f = DB.fees.find(x=>x.memberId==memberId && x.period===feePeriod);
+  const amt = Number(val)||0;
+  if(!f){ await upsert("fees", {memberId:Number(memberId), period:feePeriod, amountDue:feeDefault(), amountPaid:amt, paidDate: amt>0?todayStr():null, note:""}); }
+  else await upsert("fees", {...f, amountPaid:amt, paidDate: amt>0 ? (f.paidDate||todayStr()) : null});
+  render();
+}
 function viewFees(){
   DB.fees = DB.fees||[];
   const list = DB.fees.filter(f=>f.period===feePeriod && (!feeBranch || memberBranchId(f.memberId)==feeBranch))
     .sort((a,b)=>memberName(a.memberId)<memberName(b.memberId)?-1:1);
-  const due=list.reduce((s,f)=>s+(Number(f.amountDue)||0),0), paid=list.reduce((s,f)=>s+(Number(f.amountPaid)||0),0);
-  const full=list.filter(f=>(Number(f.amountPaid)||0)>=(Number(f.amountDue)||0)&&(Number(f.amountDue)||0)>0).length;
+  const statMembers = DB.members.filter(m=>m.status==="active" && (!feeBranch || m.branchId==feeBranch));
+  const due=statMembers.reduce((s,m)=>{ const f=DB.fees.find(x=>x.memberId==m.id&&x.period===feePeriod); return s+(f?(Number(f.amountDue)||0):feeDefault()); },0);
+  const paid=list.reduce((s,f)=>s+(Number(f.amountPaid)||0),0);
+  const full=statMembers.filter(m=>{ const f=DB.fees.find(x=>x.memberId==m.id&&x.period===feePeriod); return f&&(Number(f.amountPaid)||0)>=(Number(f.amountDue)||0)&&(Number(f.amountDue)||0)>0; }).length;
   let h=`<h2>Thu nộp đoàn phí</h2>
   <div class="cards">
     <div class="card"><div class="n">${fmtMoney(due)}</div><div class="l">Tổng phải thu ${feePeriodLabel(feePeriod)}</div></div>
     <div class="card"><div class="n">${fmtMoney(paid)}</div><div class="l">Đã thu (${due?Math.round(paid*100/due):0}%)</div></div>
     <div class="card"><div class="n" style="color:${due-paid>0?'var(--red)':'var(--blue)'}">${fmtMoney(due-paid)}</div><div class="l">Còn thiếu</div></div>
-    <div class="card"><div class="n">${full}/${list.length}</div><div class="l">Đoàn viên đã nộp đủ</div></div>
+    <div class="card"><div class="n">${full}/${statMembers.length}</div><div class="l">Đoàn viên đã nộp đủ</div></div>
   </div>
   <div class="toolbar">
-    <label>Kỳ thu <input type="month" value="${feePeriod}" onchange="feePeriod=this.value; render()"></label>
+    <label>Kỳ thu <select onchange="feePeriod=feePeriod.slice(0,5)+String(this.value).padStart(2,'0'); render()">${[1,2,3,4,5,6,7,8,9,10,11,12].map(m=>`<option value="${m}" ${Number(feePeriod.slice(5))===m?'selected':''}>Tháng ${m}</option>`).join("")}</select> <select onchange="feePeriod=this.value+feePeriod.slice(4); render()">${[2025,2026,2027,2028,2029,2030].map(y=>`<option value="${y}" ${Number(feePeriod.slice(0,4))===y?'selected':''}>Năm ${y}</option>`).join("")}</select></label>
     <label>Chi đoàn <select onchange="feeBranch=this.value; render()"><option value="">Tất cả chi đoàn</option>${DB.branches.map(b=>`<option value="${b.id}" ${feeBranch==b.id?'selected':''}>${esc(b.name)}</option>`).join("")}</select></label>
     <label>Mức phí mặc định (đ/tháng) <input type="number" id="feeDef" value="${feeDefault()}" style="width:110px"> <button class="btn" onclick="saveFeeDefault()">Lưu mức phí</button></label>
   </div>
@@ -580,11 +601,20 @@ function viewFees(){
     <button class="btn" onclick="editing.fee=null; render()">Thêm bản ghi thu phí</button>
   </div>`;
   if(editing.fee!==undefined) h+=feeForm(editing.fee);
-  if(!list.length) h+=`<div class="comment">Chưa có phiếu thu nào cho ${feePeriodLabel(feePeriod)}${feeBranch?' ở chi đoàn đang chọn':''}. Bấm “Tạo phiếu thu” để tạo cho các đoàn viên đang sinh hoạt theo mức phí mặc định ${fmtMoney(feeDefault())}/tháng, hoặc “Thêm bản ghi thu phí” để nhập từng người.</div>`;
-  else h+=`<table><tr><th>Đoàn viên</th><th>Chi đoàn</th><th>Phải nộp</th><th>Đã nộp</th><th>Còn thiếu</th><th>Ngày nộp</th><th>Trạng thái</th><th>Thao tác</th></tr>`+
-    list.map(f=>{ const st=feeStatus(f); const lack=(Number(f.amountDue)||0)-(Number(f.amountPaid)||0);
-      return `<tr><td>${esc(memberName(f.memberId))}</td><td>${esc(branchName(memberBranchId(f.memberId)))}</td><td>${fmtMoney(f.amountDue)}</td><td>${fmtMoney(f.amountPaid)}</td><td>${lack>0?fmtMoney(lack):"—"}</td><td>${fmtDate(f.paidDate)}</td><td><span class="tag ${st[1]}">${st[0]}</span></td>
-      <td>${lack>0?`<button class="btn small" onclick="payFullFee(${f.id})">Thu đủ</button>`:""} <button class="btn small" onclick="editing.fee=${f.id}; render()">Sửa</button> <button class="btn small danger" onclick="delFee(${f.id})">Xóa</button></td></tr>`; }).join("")+`</table>`;
+  const members = DB.members.filter(m=>m.status==="active" && (!feeBranch || m.branchId==feeBranch))
+    .sort((a,b)=>a.name<b.name?-1:1);
+  h+=`<h3>Danh sách đoàn viên — tích khi đã nộp ${feePeriodLabel(feePeriod).toLowerCase()}</h3>`;
+  if(!members.length) h+=`<div class="comment">Chưa có đoàn viên đang sinh hoạt${feeBranch?' ở chi đoàn đang chọn':''}.</div>`;
+  else h+=`<table><tr><th style="width:44px">Đã nộp</th><th>Đoàn viên</th><th>Chi đoàn</th><th>Phải nộp</th><th>Số tiền đã nộp (đ)</th><th>Còn thiếu</th><th>Ngày nộp</th><th>Trạng thái</th><th>Thao tác</th></tr>`+
+    members.map(m=>{ const f=DB.fees.find(x=>x.memberId==m.id && x.period===feePeriod);
+      const due=f?(Number(f.amountDue)||0):feeDefault(), paid=f?(Number(f.amountPaid)||0):0;
+      const st=f?feeStatus(f):["Chưa nộp","bad"]; const lack=due-paid; const done=due>0&&paid>=due;
+      return `<tr><td style="text-align:center"><input type="checkbox" ${done?'checked':''} onchange="toggleFeePaid(${m.id}, this.checked)" style="width:22px;height:22px;cursor:pointer"></td>
+      <td>${esc(m.name)}</td><td>${esc(branchName(m.branchId))}</td><td>${fmtMoney(due)}</td>
+      <td><input type="number" min="0" value="${paid}" onchange="setFeePaidAmount(${m.id}, this.value)" style="width:110px"></td>
+      <td>${lack>0?fmtMoney(lack):"—"}</td><td>${f?fmtDate(f.paidDate):"—"}</td><td><span class="tag ${st[1]}">${st[0]}</span></td>
+      <td>${f?`<button class="btn small" onclick="editing.fee=${f.id}; render()">Sửa</button> <button class="btn small danger" onclick="delFee(${f.id})">Xóa</button>`:""}</td></tr>`; }).join("")+`</table>`;
+  h+=`<div class="comment">Cách dùng: đoàn viên nộp đủ thì <b>tích vào ô “Đã nộp”</b> ở dòng của đồng chí đó — phần mềm tự ghi số tiền và ngày nộp hôm nay. Nộp một phần thì nhập số tiền vào ô “Số tiền đã nộp”. Bỏ tích nếu tích nhầm.</div>`;
   h+=`<div class="comment"><b>Lưu ý:</b> mức phí mặc định hiện là ${fmtMoney(feeDefault())}/tháng (theo dự thảo Nghị quyết Chi đoàn) — Bí thư sửa ở ô “Mức phí mặc định” rồi bấm Lưu; từng bản ghi vẫn sửa riêng được (đoàn viên có thu nhập đóng theo quy định, học sinh theo mức BCH chốt). Đoàn viên xem phần của mình ở mục “Đoàn phí của tôi” khi chuyển vai trò Đoàn viên.</div>`;
   setMain(h);
 }
@@ -594,16 +624,16 @@ function feeForm(id){
   return `<form class="panel" onsubmit="return saveFee(event,${id||"null"})">
     <h3>${id?"Sửa bản ghi thu phí":"Thêm bản ghi thu phí"}</h3>
     <label>Đoàn viên <select name="memberId" required>${DB.members.filter(m=>m.status==="active").map(m=>`<option value="${m.id}" ${f&&f.memberId==m.id?'selected':''}>${esc(m.name)} — ${esc(branchName(m.branchId))}</option>`).join("")}</select></label>
-    <label>Kỳ thu <input type="month" name="period" required value="${f?f.period:feePeriod}"></label>
+    <label>Kỳ thu ${periodSelects(f?f.period:feePeriod)}</label>
     <label>Số tiền phải nộp (đ) <input type="number" name="amountDue" required min="0" value="${f?f.amountDue:feeDefault()}"></label>
     <label>Số tiền đã nộp (đ) <input type="number" name="amountPaid" min="0" value="${f?f.amountPaid:0}"></label>
-    <label>Ngày nộp <input type="date" name="paidDate" value="${f&&f.paidDate?f.paidDate:""}"></label>
+    <label>Ngày nộp <input type="text" inputmode="numeric" placeholder="ngày/tháng/năm" name="paidDate" value="${f?vnDate(f.paidDate):""}"></label>
     <label>Ghi chú <input type="text" name="note" value="${f?esc(f.note||""):""}"></label>
     <div class="toolbar"><button class="btn primary" type="submit">Lưu</button><button class="btn" type="button" onclick="editing.fee=undefined; render()">Hủy</button></div>
   </form>`;
 }
 async function saveFee(e,id){ e.preventDefault(); const fd=new FormData(e.target);
-  const row={memberId:Number(fd.get("memberId")),period:fd.get("period"),amountDue:Number(fd.get("amountDue"))||0,amountPaid:Number(fd.get("amountPaid"))||0,paidDate:fd.get("paidDate")||null,note:fd.get("note")||""};
+  const row={memberId:Number(fd.get("memberId")),period:fd.get("periodYear")+"-"+String(fd.get("periodMonth")).padStart(2,"0"),amountDue:Number(fd.get("amountDue"))||0,amountPaid:Number(fd.get("amountPaid"))||0,paidDate:parseVnDate(fd.get("paidDate")),note:fd.get("note")||""};
   if(id)row.id=id; await upsert("fees",row); editing.fee=undefined; render(); return false; }
 async function payFullFee(id){ const f=(DB.fees||[]).find(x=>x.id==id); if(!f)return;
   await upsert("fees",{...f,amountPaid:f.amountDue,paidDate:todayStr()}); render(); }
